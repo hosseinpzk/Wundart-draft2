@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galleries on Wundart</title>
+<meta name="claude:search" content="Gallery directory of the Wundart redesign prototype. Each partner gallery shows its city, story, the artists it represents and a row of their works, with a follow button and a filter by city.">
+<meta name="description" content="Partner galleries on Wundart and the artists they represent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232639c9%22/%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%224%22 fill=%22%23ffd447%22/%3E%3Cpath d=%22M6 8l4 14 4-10 4 10 4-14%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<script>{const d=document.documentElement;let t="light";try{t=localStorage.getItem("wd_theme")||"light"}catch{}window.__wdt=t;d.dataset.theme=t;new MutationObserver(()=>{if(d.dataset.theme!==window.__wdt)d.dataset.theme=window.__wdt}).observe(d,{attributes:true,attributeFilter:["data-theme"]})}</script>
+
+<style>
+.top{padding-block:28px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.top h1{margin:0}
+.gal{display:grid;grid-template-columns:320px minmax(0,1fr);gap:40px;padding-block:40px;border-top:1px solid var(--line)}
+.gal h2{font-size:34px}
+.gal .people{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.gal .people a{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:600}
+.gal .people .av{width:38px;height:38px;font-size:14px}
+.gal .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.cta{background:var(--wall);color:#fff;border-radius:var(--r);padding:clamp(24px,4vw,44px);display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin:24px 0 64px}
+.cta h2{margin:0}
+@media(max-width:860px){.gal{grid-template-columns:1fr;gap:20px}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main class="wrap">
+  <div class="top"><div><p class="crumbs" style="padding:0 0 6px"><a href="index.html">Home</a> / Galleries</p><h1>Galleries</h1><p class="muted" style="margin:0">Partner galleries and the artists they bring to Wundart. <span class="sample">Sample galleries.</span></p></div>
+    <div class="chips" id="cities"></div></div>
+  <div id="list"></div>
+  <div class="cta"><div><h2>Run a gallery?</h2><p style="margin:6px 0 0;opacity:.9">Show all your artists in one profile and keep 80% of every sale.</p></div><a class="btn sun" href="join.html#galleries">Apply as a gallery</a></div>
+</main>
+<footer id="ft"></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+{
+  const { D, $, esc, card, avatar, get, toggleFollow, toast } = UI;
+  let city = '';
+  function render() {
+    const cities = [...new Set(D.galleries.map(g => g.city))];
+    $('#cities').innerHTML = ['', ...cities].map(c => `<button class="chip ${c === city ? 'on' : ''}" type="button" data-c="${esc(c)}" aria-pressed="${c === city}">${c || 'All cities'}</button>`).join('');
+    const f = get('follow', []);
+    $('#list').innerHTML = D.galleries.filter(g => !city || g.city === city).map(g => {
+      const ars = D.artists.filter(a => a.gallery === g.id), ws = D.artworks.filter(w => w.gallery === g.id).slice(0, 4), on = f.includes(g.id);
+      return `<section class="gal" id="${g.id}"><div>${avatar(g)}<h2 style="margin-top:14px">${esc(g.name)}</h2><p class="muted">${esc(g.city)}, ${esc(g.country)}. Founded ${g.since}.</p><p>${esc(g.bio)}</p>
+        <div class="people">${ars.map(a => `<a href="artist.html#${a.id}">${avatar(a)}${esc(a.name)}</a>`).join('')}</div>
+        <button class="btn ${on ? '' : 'ghost'} sm" type="button" data-follow="${g.id}" aria-pressed="${on}">${on ? 'Following' : 'Follow gallery'}</button></div>
+        <div class="cards">${ws.map(card).join('')}</div></section>`;
+    }).join('');
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+  $('#cities').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { city = b.dataset.c; render(); } };
+  $('#list').onclick = e => { const b = e.target.closest('[data-follow]'); if (!b) return; toast(toggleFollow(b.dataset.follow) ? 'Following this gallery.' : 'Unfollowed.'); render(); };
+  render();
+}
+</script>
+</body>
+</html>

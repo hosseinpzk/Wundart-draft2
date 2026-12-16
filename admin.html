@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wundart admin</title>
+<meta name="claude:search" content="Admin panel of the Wundart redesign prototype. Staff see sales, commission and subscription figures, review artist and gallery applications, moderate and edit artworks, manage orders, refunds and payouts, people and plans, write journal posts, send newsletters, answer the inbox and change site settings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232639c9%22/%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%224%22 fill=%22%23ffd447%22/%3E%3Cpath d=%22M6 8l4 14 4-10 4 10 4-14%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<script>{const d=document.documentElement;let t="light";try{t=localStorage.getItem("wd_theme")||"light"}catch{}window.__wdt=t;d.dataset.theme=t;new MutationObserver(()=>{if(d.dataset.theme!==window.__wdt)d.dataset.theme=window.__wdt}).observe(d,{attributes:true,attributeFilter:["data-theme"]})}</script>
+
+<style>
+body{background:var(--stone)}
+.adm{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:linear-gradient(90deg,#15151a 240px,transparent 240px)}
+.sb{background:#15151a;color:#e9e9ee;padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.sb .logo{color:#fff;padding:0 10px 18px;font-size:26px}
+.sb .logo small{font:600 12px var(--sans);font-style:normal;background:var(--sun);color:#15151a;padding:2px 6px;border-radius:3px;margin-left:8px}
+.sb nav{display:grid;gap:2px}
+.sb a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:var(--r);text-decoration:none;color:#c9c9d2;font-weight:500;font-size:15px}
+.sb a:hover{background:#25252d;color:#fff}
+.sb a[aria-current=page]{background:var(--ultra);color:#fff}
+.sb .n{background:var(--sun);color:#15151a;border-radius:10px;font:700 12px/20px var(--sans);min-width:22px;text-align:center;padding:0 6px}
+.sb .grp{font-size:12px;color:#8a8a96;padding:16px 12px 4px;font-weight:600}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px clamp(16px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.top input{max-width:360px}
+.main{padding:clamp(16px,3vw,32px)}
+.main h1{font-size:clamp(30px,3.5vw,42px);margin-bottom:4px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,2vw,24px);margin-bottom:20px}
+.panel h2{font:700 18px var(--sans);margin:0 0 14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:20px 0}
+.kp>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px}
+.kp b{display:block;font:italic 500 34px/1.1 var(--serif)}
+.kp .d{font-size:13px;color:var(--ok);font-weight:600}
+.kp .d.dn{color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.bars{display:flex;align-items:end;gap:6px;height:200px;padding:24px 0 28px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;background:var(--ultra);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.bars div:last-child{background:var(--sun)}
+.bars span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute)}
+.bars em{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:600 12px var(--sans);font-style:normal;white-space:nowrap}
+.todo a{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.todo b{font:italic 500 26px/1 var(--serif);color:var(--ultra-ink)}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 14px}
+.tbar input,.tbar select{width:auto;min-width:200px}
+td .th{width:48px;flex:none}td .th .art{padding:8%}
+.st{font:600 12px var(--sans);padding:4px 9px;border-radius:20px;white-space:nowrap;background:var(--stone);border:1px solid var(--line)}
+.st.New,.st.Paid,.st.Available,.st.Published,.st.Active{background:#dff3e6;color:#145a32;border-color:#bfe5cc}
+.st.In.review,.st.Reserved,.st.Draft,.st.Scheduled,.st.Awaiting{background:#fff3c4;color:#6b5200;border-color:#f3df8a}
+.st.Rejected,.st.Refund,.st.Hidden,.st.Suspended{background:#fde2df;color:#8a1c14;border-color:#f6c2bc}
+.st.Sold,.st.Delivered,.st.Approved,.st.Shipped{background:#e3e7ff;color:#1a2898;border-color:#c5cdfb}
+td select{min-height:38px;padding:6px 8px;width:auto;font-size:14px}
+.act{display:flex;gap:6px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.det{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0}.det dt{color:var(--mute)}.det dd{margin:0}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.toggle input{width:44px;height:24px;appearance:none;background:var(--line);border-radius:12px;position:relative;cursor:pointer;flex:none;min-height:0;padding:0;border:0}
+.toggle input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle input:checked{background:var(--ultra)}.toggle input:checked::after{left:23px}
+.mb{display:none}
+@media(max-width:900px){.adm{grid-template-columns:1fr;background:none}.sb{position:fixed;inset:0 30% 0 0;z-index:50;transform:translateX(-100%);transition:transform .2s;height:auto}.sb.open{transform:none}.mb{display:grid}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="adm">
+  <aside class="sb" id="sb"><a class="logo" href="index.html" style="display:block;font:italic 600 26px var(--serif);text-decoration:none">Wundart<small>Admin</small></a><nav id="snav" aria-label="Admin"></nav></aside>
+  <div>
+    <div class="top"><button class="ic mb" type="button" id="mb" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+      <form id="gs" style="display:flex;gap:8px;flex:1 1 240px" role="search"><input id="gq" type="search" placeholder="Find an order, artwork or person" aria-label="Search the admin"></form>
+      <div style="display:flex;gap:10px;align-items:center"><button class="ic" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><a class="btn ghost sm" href="index.html">View site</a><span class="av" style="width:40px;height:40px;font-size:15px;background:var(--ultra)" title="Enrico P., administrator">EP</span></div></div>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<div class="modal" id="mod" role="dialog" aria-modal="true" aria-labelledby="mod-h"><div style="max-width:620px"><button class="ic x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" style="stroke:currentColor;stroke-width:1.6;fill:none"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="modb"></div></div></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+{
+  const { D, $, $$, esc, eur, date, work, artist, gallery, framed, avatar, get, store, toast } = UI;
+  const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+  /* state kept in this browser */
+  const S = {
+    aw: () => get('adm_aw', {}), setAw(id, patch) { const o = S.aw(); o[id] = { ...(o[id] || {}), ...patch }; store.set('adm_aw', o); const a = work(id); if (a) Object.assign(a, patch); },
+    apps: () => [...get('apps', []), ...D.applications].map(a => ({ ...a, ...(get('adm_apps', {})[a.id] || {}) })),
+    setApp(id, patch) { const o = get('adm_apps', {}); o[id] = { ...(o[id] || {}), ...patch }; store.set('adm_apps', o); },
+    orders: () => [...get('myorders', []).map(o => ({ ...o, buyer: o.buyer || 'Website buyer' })), ...D.orders].map(o => ({ ...o, ...(get('adm_orders', {})[o.id] || {}) })),
+    setOrder(id, patch) { const o = get('adm_orders', {}); o[id] = { ...(o[id] || {}), ...patch }; store.set('adm_orders', o); },
+    people: () => get('adm_people', {}), setPerson(id, patch) { const o = S.people(); o[id] = { ...(o[id] || {}), ...patch }; store.set('adm_people', o); }
+  };
+  const pill = s => `<span class="st ${esc(s)}">${esc(s)}</span>`;
+  const head = (t, sub, extra = '') => `<div class="sechd" style="margin:0"><div><h1>${t}</h1><p class="muted" style="margin:0">${sub}</p></div>${extra}</div>`;
+  const modal = html => { $('#modb').innerHTML = html; $('#mod').classList.add('open'); };
+  const close = () => $('#mod').classList.remove('open');
+
+  const V = {
+    dashboard() {
+      const os = S.orders(), month = os.filter(o => o.date >= '2026-12-01'), gmv = month.reduce((s, o) => s + o.total, 0);
+      const subs = D.artists.filter(a => a.plan !== 'Basic').map(a => D.plans.artist.find(p => p.name === a.plan).m).reduce((a, b) => a + b, 0) + D.galleries.map(g => D.plans.gallery.find(p => p.name === g.plan).m).reduce((a, b) => a + b, 0);
+      const m = [['Jan', 4200], ['Feb', 3100], ['Mar', 6900], ['Apr', 5400], ['May', 8800], ['Jun', 7300], ['Jul', 5100], ['Aug', 3900], ['Sep', 9600], ['Oct', 11200], ['Nov', 12800], ['Dec', gmv]], mx = Math.max(...m.map(x => x[1]));
+      const pend = S.apps().filter(a => a.status === 'New' || a.status === 'In review').length, rev = D.artworks.filter(a => a.status === 'In review').length, ref = os.filter(o => o.status === 'Refund requested').length;
+      return head(`Good ${new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'}, Enrico`, 'Here is how Wundart is doing this month.') +
+        `<div class="kp"><div><span class="muted small">Sales in December</span><b>${eur(gmv)}</b><span class="d">${month.length} orders</span></div><div><span class="muted small">Commission earned, 20%</span><b>${eur(gmv * .2)}</b><span class="d">on delivered and paid orders</span></div><div><span class="muted small">Subscription revenue</span><b>${eur(subs)}</b><span class="d">per month, ${D.artists.filter(a => a.plan !== 'Basic').length + D.galleries.length} paying</span></div><div><span class="muted small">Waiting for you</span><b>${pend + rev + ref}</b><span class="d dn">reviews and refunds</span></div></div>
+        <div class="cols"><div class="panel"><h2>Sales by month, 2026</h2><div class="bars">${m.map(([l, v]) => `<div style="height:${v / mx * 100}%" title="${l}: ${eur(v)}"><em>${v >= 1000 ? '€' + (v / 1000).toFixed(1) + 'k' : eur(v)}</em><span>${l}</span></div>`).join('')}</div><p class="sample" style="margin:30px 0 0">January to November are sample figures. December counts the orders below.</p></div>
+        <div class="panel todo"><h2>Needs attention</h2><a href="#applications"><span>Applications to review</span><b>${pend}</b></a><a href="#artworks"><span>Artworks waiting for approval</span><b>${rev}</b></a><a href="#orders"><span>Refund requests</span><b>${ref}</b></a><a href="#inbox"><span>Unread messages</span><b>${get('inbox', []).length + 2}</b></a><a href="#payouts"><span>Payouts due this week</span><b>2</b></a></div></div>
+        <div class="panel"><div class="sechd" style="margin-bottom:10px"><h2 style="margin:0">Latest orders</h2><a class="link small" href="#orders">All orders</a></div>${orderTable(os.slice(0, 5), true)}</div>`;
+    },
+    applications() {
+      const f = get('adm_appf', 'Open'), list = S.apps().filter(a => f === 'All' || (f === 'Open' ? ['New', 'In review'].includes(a.status) : a.status === f));
+      return head('Applications', 'Artists and galleries who want to join. Approve to publish their profile.') +
+        `<div class="tbar"><div class="tabs" role="tablist">${['Open', 'Approved', 'Rejected', 'All'].map(t => `<button class="chip ${t === f ? 'on' : ''}" type="button" data-appf="${t}" role="tab" aria-selected="${t === f}">${t}</button>`).join('')}</div></div>
+        <div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>Applicant</th><th>Type</th><th>City</th><th>Medium</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody>
+        ${list.map(a => `<tr><td><b>${esc(a.name)}</b><br><span class="small muted">${esc(a.link)}</span></td><td>${esc(a.type)}, ${esc(a.level)}</td><td>${esc(a.city)}</td><td>${esc(a.medium)}</td><td>${date(a.date)}</td><td>${pill(a.status)}</td><td><button class="btn sm ${['New', 'In review'].includes(a.status) ? '' : 'ghost'}" type="button" data-app="${esc(a.id)}">Review</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Nothing here. All caught up.</td></tr>'}</tbody></table></div></div>`;
+    },
+    artworks() {
+      const f = get('adm_awf', { q: '', st: '' }), list = D.artworks.filter(a => (!f.st || a.status === f.st) && (!f.q || (a.title + ' ' + artist(a.artist)?.name).toLowerCase().includes(f.q.toLowerCase())));
+      return head('Artworks', `${D.artworks.length} artworks. Changes show on the public site straight away.`) +
+        `<div class="tbar"><input id="awq" type="search" placeholder="Search title or artist" value="${esc(f.q)}" aria-label="Search artworks"><select id="awst" aria-label="Status"><option value="">All statuses</option>${['In review', 'Available', 'Reserved', 'Sold', 'Hidden'].map(s => `<option ${s === f.st ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+        <div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>Artwork</th><th>Artist</th><th>Price</th><th>Status</th><th>Featured</th><th></th></tr></thead><tbody>
+        ${list.map(a => `<tr><td><div style="display:flex;gap:10px;align-items:center"><div class="th">${framed(a)}</div><div><b>${esc(a.title)}</b><br><span class="small muted">${esc(a.medium)}, ${a.w}×${a.h} cm</span></div></div></td><td>${esc(artist(a.artist)?.name || '')}</td><td>${eur(a.price)}</td>
+          <td><select data-aws="${a.id}" aria-label="Status of ${esc(a.title)}">${['In review', 'Available', 'Reserved', 'Sold', 'Hidden'].map(s => `<option ${s === a.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+          <td><input type="checkbox" data-awf="${a.id}" ${a.featured ? 'checked' : ''} aria-label="Feature ${esc(a.title)} on the homepage"></td><td class="act"><button class="btn ghost sm" type="button" data-awe="${a.id}">Edit</button>${a.status === 'In review' ? `<button class="btn sm" type="button" data-awok="${a.id}">Approve</button>` : ''}</td></tr>`).join('')}</tbody></table></div></div>`;
+    },
+    orders() { return head('Orders', 'Update payment and shipping as works move from studio to buyer.') + `<div class="panel">${orderTable(S.orders())}</div>`; },
+    people() {
+      const t = get('adm_pt', 'Artists'), p = S.people();
+      const rows = t === 'Artists' ? D.artists.map(a => [a, `${esc(a.medium)}, ${esc(a.level)}`, a.plan, D.artworks.filter(w => w.artist === a.id).length + ' works'])
+        : t === 'Galleries' ? D.galleries.map(g => [g, `${D.artists.filter(a => a.gallery === g.id).length} artists`, g.plan, D.artworks.filter(w => w.gallery === g.id).length + ' works'])
+          : [{ id: 'c1', name: 'Anna Müller', city: 'Berlin' }, { id: 'c2', name: 'Pierre Laurent', city: 'Lyon' }, { id: 'c3', name: 'Sofia Ricci', city: 'Milan' }, { id: 'c4', name: 'James Kerr', city: 'London' }, { id: 'c5', name: 'Lena de Vries', city: 'Utrecht' }].map((c, i) => [c, `${i + 1} order${i ? 's' : ''}`, 'Free', `${3 + i * 4} saved`]);
+      return head('People', 'Artists, galleries and collectors with an account.') +
+        `<div class="tbar"><div class="tabs">${['Artists', 'Galleries', 'Collectors'].map(x => `<button class="chip ${x === t ? 'on' : ''}" type="button" data-pt="${x}">${x}</button>`).join('')}</div><button class="btn sm" type="button" id="invite">Invite ${t === 'Galleries' ? 'a gallery' : t === 'Artists' ? 'an artist' : 'a collector'}</button></div>
+        <div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>City</th><th>Details</th><th>Plan</th><th>Activity</th><th>Status</th><th></th></tr></thead><tbody>
+        ${rows.map(([x, d, plan, act]) => { const sus = p[x.id]?.sus; return `<tr><td><div style="display:flex;gap:10px;align-items:center">${avatar(x)}<b>${esc(x.name)}</b></div></td><td>${esc(x.city)}</td><td>${d}</td><td>${esc(plan)}</td><td>${act}</td><td>${pill(sus ? 'Suspended' : 'Active')}</td><td><button class="btn ghost sm" type="button" data-sus="${x.id}">${sus ? 'Reactivate' : 'Suspend'}</button></td></tr>`; }).join('')}</tbody></table></div></div><p class="sample">Sample people.</p>`;
+    },
+    payouts() {
+      const done = get('adm_paid', []), due = S.orders().filter(o => o.status === 'Delivered').map(o => ({ o, a: work(o.work) }));
+      return head('Payouts', 'Artists and galleries are paid 80% of the sale, 14 business days after delivery.') +
+        `<div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>Order</th><th>Payee</th><th>Method</th><th>Sale</th><th>Payout, 80%</th><th>Status</th><th></th></tr></thead><tbody>
+        ${due.map(({ o, a }) => { const ar = artist(a.artist), g = gallery(a.gallery), paid = done.includes(o.id); return `<tr><td>${esc(o.id)}</td><td>${esc(g ? g.name : ar.name)}</td><td>${g ? 'Bank transfer' : 'PayPal'}</td><td>${eur(a.price)}</td><td><b>${eur(a.price * .8)}</b></td><td>${pill(paid ? 'Paid' : 'Scheduled')}</td><td>${paid ? '' : `<button class="btn sm" type="button" data-pay="${o.id}">Mark as paid</button>`}</td></tr>`; }).join('')}</tbody></table></div></div>`;
+    },
+    subscriptions() {
+      const all = [...D.artists.map(a => ['Artist', a, D.plans.artist.find(p => p.name === a.plan)]), ...D.galleries.map(g => ['Gallery', g, D.plans.gallery.find(p => p.name === g.plan)])];
+      const cnt = n => all.filter(x => x[2].name === n).length, mrr = all.reduce((s, x) => s + x[2].m, 0);
+      return head('Subscriptions', 'Plans for artists and galleries.') +
+        `<div class="kp"><div><span class="muted small">Monthly recurring revenue</span><b>${eur(mrr)}</b></div><div><span class="muted small">Gold</span><b>${cnt('Gold')}</b></div><div><span class="muted small">Silver</span><b>${cnt('Silver')}</b></div><div><span class="muted small">Basic, free</span><b>${cnt('Basic')}</b></div></div>
+        <div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>Member</th><th>Type</th><th>Plan</th><th>Price</th><th>Renews</th></tr></thead><tbody>${all.map(([t, x, p], i) => `<tr><td>${esc(x.name)}</td><td>${t}</td><td>${pill(p.name === 'Basic' ? 'Basic' : p.name)}</td><td>${p.m ? eur(p.m) + ' / month' : 'Free'}</td><td>${p.m ? date(`2027-01-${String(3 + i * 2).padStart(2, '0')}`) : ''}</td></tr>`).join('')}</tbody></table></div></div>
+        <div class="panel"><h2>Plan prices</h2><p class="muted small">Edit what each plan costs. The join page reads these prices.</p><div class="scroll"><table><thead><tr><th>Plan</th><th>Monthly</th><th>3 months</th><th>Yearly</th></tr></thead><tbody>${[...D.plans.artist.filter(p => p.m).map(p => ['Artist ' + p.name, p]), ...D.plans.gallery.map(p => ['Gallery ' + p.name, p])].map(([n, p]) => `<tr><td>${n}</td><td>€${p.m}</td><td>€${p.q}</td><td>€${p.y}</td></tr>`).join('')}</tbody></table></div></div>`;
+    },
+    journal() {
+      const extra = get('posts_extra', []);
+      return head('Journal', 'Stories on the public journal page.', '<button class="btn" type="button" id="newpost">New post</button>') +
+        `<div class="panel" style="margin-top:20px"><div class="scroll"><table class="stack"><thead><tr><th>Title</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>${[...extra, ...D.posts.map(p => ({ ...p, status: 'Published' }))].map(p => `<tr><td><b>${esc(p.title)}</b><br><span class="small muted">${esc(p.excerpt)}</span></td><td>${date(p.date)}</td><td>${pill(p.status)}</td><td>${p.status === 'Published' ? `<a class="link small" href="journal.html#${p.id}">View</a>` : `<button class="btn sm" type="button" data-pub="${p.id}">Publish</button>`}</td></tr>`).join('')}</tbody></table></div></div>`;
+    },
+    newsletter() {
+      const camp = get('camps', []);
+      return head('Newsletter', '1,284 subscribers. 612 collectors, 498 artists, 174 galleries.') +
+        `<div class="cols" style="margin-top:20px"><form class="panel" id="nf"><h2>New campaign</h2><div class="field"><label for="n_sub">Subject</label><input id="n_sub" required placeholder="Twelve new works for the holidays"></div><div class="field"><label for="n_aud">Send to</label><select id="n_aud"><option>All subscribers, 1,284</option><option>Collectors, 612</option><option>Artists, 498</option><option>Galleries, 174</option></select></div><div class="field"><label for="n_body">Message</label><textarea id="n_body" rows="6" required></textarea></div><label class="check" style="margin-bottom:14px"><input type="checkbox" id="n_works" checked> Include this week's new artworks</label><div class="act"><button class="btn" type="submit">Schedule for tomorrow, 9:00</button><button class="btn ghost" type="button" id="ntest">Send me a test</button></div></form>
+        <div class="panel"><h2>Campaigns</h2>${[...camp, { s: 'Meet the artists of December', a: 'All subscribers', st: 'Sent', d: '2026-12-02', o: '41% opened' }, { s: 'How to buy your first original', a: 'Collectors', st: 'Sent', d: '2026-11-12', o: '38% opened' }].map(c => `<div class="toggle"><div><b>${esc(c.s)}</b><br><span class="small muted">${esc(c.a)}, ${date(c.d)}${c.o ? ', ' + c.o : ''}</span></div>${pill(c.st)}</div>`).join('')}<p class="sample">Sample campaigns and subscriber counts.</p></div></div>`;
+    },
+    inbox() {
+      const list = [...get('inbox', []), { name: 'Marco Bianchi', email: 'marco@example.com', topic: 'My order', text: 'Hello, my order WD-1043 arrived today, the piece is beautiful. Can I get a printed copy of the certificate?', at: '15/12/2026, 18:02' }, { name: 'Laura Conti', email: 'laura@example.com', topic: 'Selling on Wundart', text: 'Can a gallery code be used by artists who are already on the Basic plan?', at: '14/12/2026, 09:40' }];
+      return head('Inbox', 'Messages from the contact form.') + `<div class="panel">${list.map((m, i) => `<div class="toggle" style="align-items:start"><div><b>${esc(m.name)}</b> <span class="small muted">${esc(m.email)}, ${esc(m.at)}</span><br><span class="st" style="margin:6px 0;display:inline-block">${esc(m.topic)}</span><p style="margin:6px 0 0">${esc(m.text)}</p></div><button class="btn ghost sm" type="button" data-reply="${i}">Reply</button></div>`).join('')}</div>`;
+    },
+    'site-settings'() {
+      const st = get('adm_set', { com: 20, ban: false, banText: 'Free insured shipping in Italy until 6 January', feat: 'r4', apps: true });
+      return head('Site settings', 'Commission, homepage and announcements.') +
+        `<form class="panel" id="setf" style="max-width:760px;margin-top:20px"><div class="grid2"><div class="field"><label for="s_com">Commission (%)</label><input id="s_com" type="number" min="0" max="50" value="${st.com}"></div><div class="field"><label for="s_feat">Artist in focus on the homepage</label><select id="s_feat">${D.artists.map(a => `<option value="${a.id}" ${a.id === st.feat ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div></div>
+        <div class="toggle"><span><b>Announcement bar</b><br><span class="small muted">A strip above the header on every page</span></span><input type="checkbox" id="s_ban" ${st.ban ? 'checked' : ''} aria-label="Show announcement bar"></div>
+        <div class="field" style="margin-top:14px"><label for="s_bt">Announcement text</label><input id="s_bt" value="${esc(st.banText)}"></div>
+        <div class="toggle"><span><b>Accept new applications</b><br><span class="small muted">Turn off to pause artist and gallery sign-ups</span></span><input type="checkbox" id="s_apps" ${st.apps ? 'checked' : ''} aria-label="Accept new applications"></div>
+        <h2 style="margin-top:24px">Shipping rates</h2><div class="scroll"><table><thead><tr><th>Destination</th><th>Standard, insured</th><th>Express</th></tr></thead><tbody>${[['Italy', 45], ['EU', 85], ['United Kingdom', 140], ['Switzerland', 130], ['United States', 220], ['Rest of world', 260]].map(([c, r]) => `<tr><td>${c}</td><td><input type="number" value="${r}" aria-label="${c} standard rate" style="max-width:120px"></td><td>${eur(r * 1.6)}</td></tr>`).join('')}</tbody></table></div>
+        <button class="btn" type="submit" style="margin-top:20px">Save settings</button></form>`;
+    }
+  };
+  function orderTable(list, short) {
+    return `<div class="scroll"><table class="stack"><thead><tr><th>Order</th><th>Artwork</th><th>Buyer</th><th>Total</th><th>Payment</th>${short ? '' : '<th>Shipping</th><th></th>'}</tr></thead><tbody>${list.map(o => { const a = work(o.work); return `<tr><td><b>${esc(o.id)}</b><br><span class="small muted">${date(o.date)}</span></td><td>${esc(a?.title || '')}<br><span class="small muted">${esc(artist(a?.artist)?.name || '')}</span></td><td>${esc(o.buyer)}<br><span class="small muted">${esc(o.country)}</span></td><td>${eur(o.total)}</td>
+      ${short ? `<td>${pill(o.status)}</td>` : `<td><select data-os="${o.id}" aria-label="Payment status of ${o.id}">${['Awaiting transfer', 'Paid', 'Shipped', 'Delivered', 'Refund requested', 'Refunded'].map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td><select data-osh="${o.id}" aria-label="Shipping status of ${o.id}">${['Awaiting pickup', 'In transit', 'Delivered'].map(s => `<option ${s === o.ship ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td><button class="btn ghost sm" type="button" data-od="${o.id}">Details</button></td>`}</tr>`; }).join('')}</tbody></table></div>`;
+  }
+  const nav = [['dashboard', 'Dashboard'], ['applications', 'Applications'], ['artworks', 'Artworks'], ['orders', 'Orders'], ['people', 'People'], ['payouts', 'Payouts'], ['subscriptions', 'Subscriptions'], ['journal', 'Journal'], ['newsletter', 'Newsletter'], ['inbox', 'Inbox'], ['site-settings', 'Site settings']];
+  const badge = k => { const n = k === 'applications' ? S.apps().filter(a => a.status === 'New').length : k === 'artworks' ? D.artworks.filter(a => a.status === 'In review').length : k === 'inbox' ? get('inbox', []).length + 2 : k === 'orders' ? S.orders().filter(o => o.status === 'Refund requested').length : 0; return n ? `<span class="n">${n}</span>` : ''; };
+  function render() {
+    const v = V[location.hash.slice(1)] ? location.hash.slice(1) : 'dashboard';
+    $('#snav').innerHTML = nav.map(([k, t], i) => `${i === 1 ? '<span class="grp">Marketplace</span>' : i === 7 ? '<span class="grp">Content</span>' : ''}<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${t}${badge(k)}</a>`).join('') + '<span class="grp">Prototype</span><a href="#" id="resetall">Reset demo data</a>';
+    $('#main').innerHTML = V[v]();
+    $('#sb').classList.remove('open');
+    document.title = (nav.find(x => x[0] === v)[1]) + ', Wundart admin';
+  }
+  addEventListener('hashchange', render);
+  $('#mb').onclick = () => $('#sb').classList.toggle('open');
+  $('#gs').onsubmit = e => {
+    e.preventDefault(); const q = $('#gq').value.trim().toLowerCase(); if (!q) return;
+    const o = S.orders().find(x => x.id.toLowerCase() === q); if (o) return detailsOrder(o.id);
+    if (D.artworks.some(a => a.title.toLowerCase().includes(q) || artist(a.artist)?.name.toLowerCase().includes(q))) { const f = { q, st: '' }; store.set('adm_awf', f); location.hash = 'artworks'; render(); return; }
+    toast(`Nothing found for “${q}”.`);
+  };
+  function detailsOrder(id) {
+    const o = S.orders().find(x => x.id === id), a = work(o.work);
+    modal(`<h3 id="mod-h">Order ${esc(o.id)}</h3><div style="display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center">${framed(a)}<div><b>${esc(a.title)}</b><br>${esc(artist(a.artist).name)}<br>${pill(o.status)} ${pill(o.ship)}</div></div>
+      <dl class="det"><dt>Buyer</dt><dd>${esc(o.buyer)}, ${esc(o.country)}</dd><dt>Placed</dt><dd>${date(o.date)}</dd><dt>Artwork</dt><dd>${eur(a.price)}</dd><dt>Shipping</dt><dd>${eur(o.total - a.price)}</dd><dt>Total</dt><dd><b>${eur(o.total)}</b></dd><dt>Commission</dt><dd>${eur(a.price * .2)}</dd><dt>Payout</dt><dd>${eur(a.price * .8)}</dd></dl>
+      <div class="act">${o.status === 'Refund requested' ? `<button class="btn" type="button" data-refund="${o.id}">Approve refund</button>` : ''}<button class="btn ghost" type="button" data-close>Close</button></div>`);
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button,a'); if (!t) return; const d = t.dataset;
+    if (t.id === 'resetall') { e.preventDefault(); try { Object.keys(localStorage).filter(k => k.startsWith('wd_') && k !== 'wd_user').forEach(k => localStorage.removeItem(k)); } catch { } location.hash = 'dashboard'; location.reload(); }
+    if (d.appf) { store.set('adm_appf', d.appf); render(); }
+    if (d.app) {
+      const a = S.apps().find(x => x.id === d.app);
+      modal(`<h3 id="mod-h">${esc(a.name)}</h3><p class="muted">${esc(a.type)} application, ${esc(a.id)}</p><dl class="det"><dt>Level or role</dt><dd>${esc(a.level)}</dd><dt>City</dt><dd>${esc(a.city)}</dd><dt>Medium</dt><dd>${esc(a.medium)}</dd><dt>Portfolio</dt><dd>${esc(a.link)}</dd><dt>Received</dt><dd>${date(a.date)}</dd><dt>Status</dt><dd>${pill(a.status)}</dd></dl>
+        <div class="field"><label for="a_note">Note to the applicant</label><textarea id="a_note" rows="3" placeholder="Optional. Sent with the decision email."></textarea></div>
+        <div class="act"><button class="btn" type="button" data-dec="Approved" data-id="${esc(a.id)}">Approve and publish</button><button class="btn ghost" type="button" data-dec="In review" data-id="${esc(a.id)}">Keep in review</button><button class="btn ghost" type="button" data-dec="Rejected" data-id="${esc(a.id)}" style="color:var(--red);border-color:var(--red)">Reject</button></div>`);
+    }
+    if (d.dec) { S.setApp(d.id, { status: d.dec }); close(); toast(d.dec === 'Approved' ? 'Approved. The profile is live and a welcome email is on its way.' : d.dec === 'Rejected' ? 'Rejected. The applicant will get your note by email.' : 'Kept in review.'); render(); }
+    if (d.awok) { S.setAw(d.awok, { status: 'Available' }); toast('Approved. The artwork is now in the catalogue.'); render(); }
+    if (d.awe) {
+      const a = work(d.awe);
+      modal(`<h3 id="mod-h">Edit artwork</h3><div style="display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-bottom:16px">${framed(a)}<div><b>${esc(a.title)}</b><br><span class="muted small">${esc(artist(a.artist)?.name || '')}</span></div></div>
+        <form id="awef"><div class="field"><label for="e_t">Title</label><input id="e_t" value="${esc(a.title)}" required></div><div class="grid2"><div class="field"><label for="e_p">Price (€)</label><input id="e_p" type="number" min="1" value="${a.price}" required></div><div class="field"><label for="e_s">Status</label><select id="e_s">${['In review', 'Available', 'Reserved', 'Sold', 'Hidden'].map(s => `<option ${s === a.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div></div>
+        <div class="act"><button class="btn" type="submit">Save changes</button><a class="btn ghost" href="artwork.html#${a.id}">Open on site</a></div></form>`);
+      $('#awef').onsubmit = ev => { ev.preventDefault(); S.setAw(a.id, { title: $('#e_t').value, price: +$('#e_p').value, status: $('#e_s').value }); close(); toast('Saved. The public page shows the change.'); render(); };
+    }
+    if (d.pt) { store.set('adm_pt', d.pt); render(); }
+    if (d.sus) { const on = !S.people()[d.sus]?.sus; S.setPerson(d.sus, { sus: on }); toast(on ? 'Account suspended. Their works are hidden from the catalogue.' : 'Account reactivated.'); render(); }
+    if (t.id === 'invite') modal(`<h3 id="mod-h">Send an invitation</h3><form id="invf"><div class="field"><label for="i_mail">Email</label><input id="i_mail" type="email" required></div><div class="field"><label for="i_note">Personal note</label><textarea id="i_note" rows="3"></textarea></div><button class="btn" type="submit">Send invitation</button></form>`), $('#invf').onsubmit = ev => { ev.preventDefault(); close(); toast('Invitation queued for ' + $('#i_mail').value + '.'); };
+    if (d.pay) { store.set('adm_paid', [...get('adm_paid', []), d.pay]); toast('Payout marked as paid.'); render(); }
+    if (d.od) detailsOrder(d.od);
+    if (d.refund) { S.setOrder(d.refund, { status: 'Refunded' }); close(); toast('Refund approved. The buyer is notified by email.'); render(); }
+    if (t.id === 'newpost') {
+      modal(`<h3 id="mod-h">New journal post</h3><form id="pf"><div class="field"><label for="j_t">Title</label><input id="j_t" required></div><div class="field"><label for="j_e">Summary</label><input id="j_e" required></div><div class="field"><label for="j_b">Story</label><textarea id="j_b" rows="7" required placeholder="Separate paragraphs with an empty line."></textarea></div><div class="act"><button class="btn" type="submit" value="Published">Publish now</button><button class="btn ghost" type="submit" value="Draft">Save as draft</button></div></form>`);
+      $('#pf').onsubmit = ev => { ev.preventDefault(); const st = ev.submitter?.value || 'Draft'; const l = get('posts_extra', []); l.unshift({ id: 'p' + Date.now(), title: $('#j_t').value, excerpt: $('#j_e').value, body: $('#j_b').value.split(/\n\s*\n/), date: today, read: Math.max(1, Math.round($('#j_b').value.split(/\s+/).length / 200)), style: 'orbit', pal: 'ultra', status: st }); store.set('posts_extra', l); close(); toast(st === 'Published' ? 'Published on the journal.' : 'Draft saved.'); render(); };
+    }
+    if (d.pub) { store.set('posts_extra', get('posts_extra', []).map(p => p.id === d.pub ? { ...p, status: 'Published' } : p)); toast('Published on the journal.'); render(); }
+    if (t.id === 'ntest') toast('Test email queued to your address.');
+    if (d.reply !== undefined) modal(`<h3 id="mod-h">Reply</h3><form id="rf"><div class="field"><label for="r_t">Your reply</label><textarea id="r_t" rows="6" required></textarea></div><button class="btn" type="submit">Send reply</button></form>`), $('#rf').onsubmit = ev => { ev.preventDefault(); close(); toast('Reply queued. Prototype: no email is sent.'); };
+  });
+  document.addEventListener('change', e => {
+    const d = e.target.dataset;
+    if (d.aws) { S.setAw(d.aws, { status: e.target.value }); toast(`Status set to ${e.target.value}.`); render(); }
+    if (d.awf) { S.setAw(d.awf, { featured: e.target.checked }); toast(e.target.checked ? 'Featured on the homepage.' : 'Removed from the homepage.'); }
+    if (d.os) { S.setOrder(d.os, { status: e.target.value }); toast(`${d.os} marked ${e.target.value.toLowerCase()}.`); render(); }
+    if (d.osh) { S.setOrder(d.osh, { ship: e.target.value }); toast(`Shipping for ${d.osh} updated.`); }
+    if (e.target.id === 'awst') { store.set('adm_awf', { ...get('adm_awf', { q: '' }), st: e.target.value }); render(); }
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'awq') { store.set('adm_awf', { ...get('adm_awf', { st: '' }), q: e.target.value }); const pos = e.target.selectionStart; render(); const i = $('#awq'); i.focus(); i.setSelectionRange(pos, pos); } });
+  document.addEventListener('submit', e => {
+    if (e.target.id === 'nf') { e.preventDefault(); const c = get('camps', []); c.unshift({ s: $('#n_sub').value, a: $('#n_aud').value.split(',')[0], st: 'Scheduled', d: today }); store.set('camps', c); toast('Campaign scheduled for tomorrow at 9:00.'); render(); }
+    if (e.target.id === 'setf') { e.preventDefault(); store.set('adm_set', { com: +$('#s_com').value, ban: $('#s_ban').checked, banText: $('#s_bt').value, feat: $('#s_feat').value, apps: $('#s_apps').checked }); toast('Settings saved.'); }
+  });
+  render();
+}
+</script>
+</body>
+</html>

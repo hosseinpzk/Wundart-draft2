@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Wundart</title>
+<meta name="claude:search" content="Join page of the Wundart redesign prototype with tabs for artists, galleries and collectors. Each tab explains benefits, the review process, subscription plans with a monthly, quarterly or yearly billing switch, an application form with validation, and an FAQ.">
+<meta name="description" content="Sell your art or your gallery's artists on Wundart, or create a free collector account. Plans, commission and how the curatorial review works.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232639c9%22/%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%224%22 fill=%22%23ffd447%22/%3E%3Cpath d=%22M6 8l4 14 4-10 4 10 4-14%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<script>{const d=document.documentElement;let t="light";try{t=localStorage.getItem("wd_theme")||"light"}catch{}window.__wdt=t;d.dataset.theme=t;new MutationObserver(()=>{if(d.dataset.theme!==window.__wdt)d.dataset.theme=window.__wdt}).observe(d,{attributes:true,attributeFilter:["data-theme"]})}</script>
+
+<style>
+.jh{background:var(--wall);color:#fff}
+.jh .wrap{padding-block:clamp(36px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center}
+.jh h1{font-size:clamp(40px,5.4vw,64px)}
+.jh p{font-size:18px;opacity:.92;max-width:44ch}
+.jh .pill-tabs{background:rgba(255,255,255,.14);margin-bottom:24px}
+.jh .pill-tabs a{color:#fff}.jh .pill-tabs [aria-selected=true]{background:#fff;color:var(--ultra)}
+.jh .stack3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(-2deg)}
+.jh .stack3 .art{background:rgba(255,255,255,.1)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px}
+.why b{display:block;font:500 22px/1.2 var(--serif);margin-bottom:6px}
+.why p{color:var(--mute);margin:0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:24px}
+.plan{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--ultra-ink);box-shadow:0 0 0 1.5px var(--ultra-ink)}
+.plan h3{font-family:var(--sans);font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.plan .amt{font:italic 500 48px/1 var(--serif);margin:12px 0 4px}
+.plan .amt small{font:500 16px var(--sans);font-style:normal;color:var(--mute)}
+.plan ul{padding-left:18px;color:var(--mute);flex:1}
+.formbox{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.formbox form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,32px)}
+.done{text-align:center;padding:24px}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--sun);display:grid;place-items:center;margin:0 auto 16px;font-size:30px}
+@media(max-width:860px){.jh .wrap,.formbox{grid-template-columns:1fr}.jh .stack3{display:none}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<section class="jh"><div class="wrap"><div>
+  <div class="pill-tabs" role="tablist" aria-label="Join as"><a href="#artists" role="tab" id="t-artists">Artists</a><a href="#galleries" role="tab" id="t-galleries">Galleries</a><a href="#collectors" role="tab" id="t-collectors">Collectors</a></div>
+  <h1 id="jt"></h1><p id="js"></p><a class="btn sun" href="#apply" id="jcta"></a></div><div class="stack3" id="stack" aria-hidden="true"></div></div></section>
+
+<section class="band"><div class="wrap"><h2>Why join Wundart</h2><div class="why" id="why" style="margin-top:24px"></div></div></section>
+<section class="band stone"><div class="wrap"><h2 id="proc-h">How it works</h2><ol class="steps" id="steps" style="margin-top:24px"></ol></div></section>
+<section class="band" id="plans-sec"><div class="wrap"><div class="sechd"><div><h2 id="plans-h">Plans</h2><p class="muted" id="plans-s" style="margin:0"></p></div>
+  <div class="pill-tabs" role="tablist" aria-label="Billing period" id="bill"><button type="button" role="tab" data-b="m" aria-selected="true">Monthly</button><button type="button" role="tab" data-b="q" aria-selected="false">3 months</button><button type="button" role="tab" data-b="y" aria-selected="false">Yearly</button></div></div>
+  <div class="plans" id="plans"></div></div></section>
+<section class="band stone" id="apply"><div class="wrap formbox"><div><h2 id="f-h"></h2><p class="muted" id="f-s"></p></div><div id="fwrap"></div></div></section>
+<section class="band"><div class="wrap" style="max-width:860px"><h2>Questions</h2><div id="faq"></div><p style="margin-top:20px">Still unsure? <a class="link" href="about.html#contact">Contact our team</a>.</p></div></section>
+<footer id="ft"></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+{
+  const { D, $, $$, esc, framed, store, get, toast } = UI;
+  const C = {
+    artists: {
+      t: 'Grow your art career with Wundart', s: 'Share, sell and show your work to collectors across Europe. Start free with three artworks.', cta: 'Apply now',
+      why: [['International collectors', 'Your work reaches collectors through the site, social media, newsletters and our curated collector network.'], ['Certificate of authenticity', 'Every piece comes with a certificate. If you do not have one, we provide it.'], ['Secure payouts', 'Paid by PayPal or bank transfer, 14 business days after the buyer receives the work.'], ['Fair commission', 'Wundart keeps 20% only when an artwork sells. The buyer pays shipping.'], ['Safe shipping', 'Professional art shippers pack, insure and deliver your work worldwide.'], ['Your own dashboard', 'Upload works, answer collectors, follow sales and payouts in one place.']],
+      steps: [['Apply', 'Send your details and portfolio with the form below.'], ['Curatorial review', 'Our curators look at your portfolio. Once verified, your profile goes live.'], ['Start free, grow any time', 'Show your first 3 artworks free. Move to Silver or Gold from your dashboard whenever you like.']],
+      plans: 'artist', ps: 'Every artist starts on the free Basic plan. Upgrade any time to show more artworks.',
+      fh: 'Apply as an artist', fs: 'Our admissions committee reviews every application and replies by email. Once accepted, you choose the plan that suits you.',
+      faq: [['How does the selection process work?', 'Curators review your portfolio for quality and consistency. Most applications get an answer within two weeks.'], ['Is being on Wundart free?', 'Yes. The Basic plan is free forever for up to 3 artworks. Wundart keeps a 20% commission only on sales.'], ['How many artworks can be on my profile?', 'Basic shows 3, Silver shows 20 and Gold has no limit.'], ['Which mediums are accepted?', 'Painting, photography, sculpture, works on paper, prints in numbered editions and mixed media.'], ['Can I still work with other galleries or sites?', 'Yes. Wundart does not ask for exclusivity.'], ['Who sets the price of my artworks?', 'You do. Our team can suggest a range if you are unsure.'], ['Does Wundart accept artists from every country?', 'Yes, as long as we can ship from your country with our art handlers.']]
+    },
+    galleries: {
+      t: "Expand your gallery's reach", s: 'Present all your artists in one profile and sell to collectors worldwide.', cta: 'Apply as a gallery',
+      why: [["Your artists' works in one place", 'Upload and manage every artwork you represent from one gallery profile.'], ['More visibility', 'Your artists are promoted through our social media, newsletter, collector network and events.'], ['Fair commission', 'The gallery receives 80% of the sale price. Wundart keeps 20%.'], ['Artwork protection', 'Every piece ships with a certificate of authenticity.'], ['Safe shipping', 'Professional art shippers pack, insure and deliver worldwide.'], ['Gallery codes', 'Give your artists a code so their profiles link to your gallery automatically.']],
+      steps: [['Introduce your gallery', 'Fill in the admission form below.'], ['Curatorial review', 'Our team reviews your request personally and verifies your profile.'], ['Choose your membership', 'Pick Silver or Gold and start presenting your artists.']],
+      plans: 'gallery', ps: 'Both memberships include artist management, secure payments and insured shipping.',
+      fh: 'Join as a gallery', fs: 'Our team reviews every gallery and gets back to you by email. Once your profile is live you choose a membership.',
+      faq: [['How does the gallery profile work?', 'One profile lists your gallery, your artists and every artwork you represent.'], ['How do I manage my artists?', 'Invite them with your gallery code, or upload their works yourself from the dashboard.'], ['Does Wundart require exclusivity?', 'No. You keep selling through your space and other channels.'], ['What commission does Wundart keep?', '20% of the sale price. The gallery receives 80%.'], ['How does shipping work?', 'We book a professional art shipper to collect from you. The buyer pays shipping.']]
+    },
+    collectors: {
+      t: "Discover art you'll love", s: 'Follow artists and galleries, save works to a wishlist and get proposals picked for you. Free.', cta: 'Create a free account',
+      why: [['A homepage that learns', 'Your home page adapts to the works you like and the artists you follow.'], ['Wishlist and follows', 'Save works you might buy. Follow artists, galleries and hashtags.'], ['Proposals by email', 'Get works with similar prices or techniques, based on what you follow.'], ['Your collection', 'Every work you buy, in one place. Make it public or keep it private.'], ['Talk to artists', 'Message artists directly about a piece or a commission.'], ['Protected purchases', 'Certificate of authenticity, insured shipping and a clear returns policy.']],
+      steps: [['Create your free account', 'Sign up in a minute with the form below.'], ['Tell us what you love', 'Pick a few mediums and themes so your homepage starts personal.'], ['Discover and collect', 'Explore, message artists and build your collection.']],
+      plans: null, fh: 'Create your free account', fs: 'No card needed. You can delete your account any time.',
+      faq: [['Is the collector account really free?', 'Yes, always. You pay only for the artworks you buy.'], ['Can I return an artwork?', 'Yes, under our exchange and refund policy. See shipping and returns.'], ['How do I know a work is authentic?', 'Every artwork comes with a certificate of authenticity from the artist or gallery.']]
+    }
+  };
+  const forms = {
+    artists: `<div class="grid2"><div class="field"><label for="f_name">Full name</label><input id="f_name" required autocomplete="name"></div><div class="field"><label for="f_email">Email</label><input id="f_email" type="email" required autocomplete="email"></div></div>
+      <div class="grid2"><div class="field"><label for="f_level">You are</label><select id="f_level" required><option value="">Select</option><option>Emerging artist</option><option>Established artist</option></select></div><div class="field"><label for="f_city">City</label><input id="f_city" required></div></div>
+      <div class="field"><label for="f_med">Main medium</label><select id="f_med">${['Painting', 'Photography', 'Sculpture', 'Works on paper', 'Mixed media', 'Print'].map(m => `<option>${m}</option>`).join('')}</select></div>
+      <div class="field"><label for="f_link">Website or social media link</label><input id="f_link" type="url" required placeholder="https://"></div>
+      <div class="field"><label for="f_pdf">Portfolio (PDF, up to 10 MB)</label><input id="f_pdf" type="file" accept="application/pdf"></div>
+      <div class="field"><label for="f_gals">Galleries you have worked with</label><input id="f_gals" placeholder='Write "None" if this is your first time'></div>
+      <div class="field"><label for="f_code">Gallery code, if a gallery represents you</label><input id="f_code"></div>`,
+    galleries: `<div class="field"><label for="f_name">Gallery name</label><input id="f_name" required></div>
+      <div class="grid2"><div class="field"><label for="f_contact">Your name</label><input id="f_contact" required autocomplete="name"></div><div class="field"><label for="f_level">Your role</label><select id="f_level" required><option value="">Select</option><option>Owner</option><option>Manager</option><option>Director</option><option>Sales manager</option></select></div></div>
+      <div class="grid2"><div class="field"><label for="f_email">Email</label><input id="f_email" type="email" required autocomplete="email"></div><div class="field"><label for="f_city">City</label><input id="f_city" required></div></div>
+      <div class="field"><label for="f_link">Gallery website or social media</label><input id="f_link" type="url" required placeholder="https://"></div>
+      <div class="field"><label for="f_n">Artists you represent</label><input id="f_n" type="number" min="1" inputmode="numeric"></div>`,
+    collectors: `<div class="grid2"><div class="field"><label for="f_name">Full name</label><input id="f_name" required autocomplete="name"></div><div class="field"><label for="f_email">Email</label><input id="f_email" type="email" required autocomplete="email"></div></div>
+      <div class="field"><label for="f_pw">Password</label><input id="f_pw" type="password" required minlength="8" autocomplete="new-password"><p class="small muted" style="margin:4px 0 0">At least 8 characters.</p></div>
+      <fieldset style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">What do you like? Pick a few</legend><div class="chips" id="likes">${['Painting', 'Photography', 'Sculpture', 'Abstract', 'Figurative', 'Landscape', 'Under €500', 'Large works'].map(t => `<button class="chip" type="button" aria-pressed="false">${t}</button>`).join('')}</div></fieldset>`
+  };
+  let tab = 'artists', bill = 'm';
+  function render() {
+    const h = location.hash.slice(1); tab = h.startsWith('galleries') ? 'galleries' : h.startsWith('collectors') ? 'collectors' : 'artists';
+    const c = C[tab];
+    ['artists', 'galleries', 'collectors'].forEach(t => $('#t-' + t).setAttribute('aria-selected', t === tab));
+    $('#jt').textContent = c.t; $('#js').textContent = c.s; $('#jcta').textContent = c.cta;
+    const picks = { artists: ['a101', 'a119', 'a113'], galleries: ['a107', 'a110', 'a116'], collectors: ['a104', 'a114', 'a126'] }[tab];
+    $('#stack').innerHTML = picks.map(id => framed(UI.work(id))).join('');
+    $('#why').innerHTML = c.why.map(([b, p]) => `<div><b>${b}</b><p>${p}</p></div>`).join('');
+    $('#steps').innerHTML = c.steps.map(([b, p]) => `<li><b>${b}</b>${p}</li>`).join('');
+    $('#plans-sec').hidden = !c.plans;
+    if (c.plans) { $('#plans-h').textContent = tab === 'artists' ? 'Plans for artists' : 'Gallery memberships'; $('#plans-s').textContent = c.ps; plans(); }
+    $('#f-h').textContent = c.fh; $('#f-s').textContent = c.fs;
+    $('#fwrap').innerHTML = `<form id="f" novalidate>${forms[tab]}<label class="check" style="margin-bottom:16px"><input type="checkbox" id="f_terms" required> I agree to the&nbsp;<a class="link" href="about.html#terms">terms</a>&nbsp;and&nbsp;<a class="link" href="about.html#privacy">privacy policy</a></label><p class="err" id="ferr" hidden></p><button class="btn" type="submit" style="width:100%">${tab === 'collectors' ? 'Create account' : 'Send application'}</button></form>`;
+    $('#faq').innerHTML = c.faq.map(([q, a]) => `<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join('');
+    $('#likes')?.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); } });
+    $('#f').onsubmit = submit;
+    if (h.endsWith('-plans')) $('#plans-sec').scrollIntoView(); else if (h) scrollTo(0, 0);
+  }
+  function plans() {
+    const list = D.plans[C[tab].plans], unit = { m: '/ month', q: '/ 3 months', y: '/ year' }[bill];
+    const save = p => bill === 'm' || !p.m ? '' : `Save ${Math.round(100 - p[bill] / (p.m * (bill === 'q' ? 3 : 12)) * 100)}%`;
+    $('#plans').innerHTML = list.map((p, i) => `<div class="plan ${i === list.length - 1 ? 'hot' : ''}"><h3>${p.name}${save(p) ? `<span class="tag">${save(p)}</span>` : ''}</h3><p class="muted" style="margin:0">${p.works}</p>
+      <div class="amt">${p.m ? '€' + p[bill] : 'Free'} <small>${p.m ? unit : 'forever'}</small></div>
+      <ul><li>Curated profile page</li><li>Certificate of authenticity</li><li>Insured shipping and secure payments</li>${p.name === 'Gold' ? '<li>Priority in newsletters and social posts</li>' : ''}</ul>
+      <a class="btn ${i === list.length - 1 ? '' : 'ghost'}" href="#apply">${p.m ? 'Choose ' + p.name : 'Start free'}</a></div>`).join('');
+  }
+  $('#bill').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; bill = b.dataset.b; $$('#bill [data-b]').forEach(x => x.setAttribute('aria-selected', x === b)); plans(); };
+  function submit(e) {
+    e.preventDefault();
+    const f = e.target, bad = [...f.querySelectorAll('input,select')].filter(i => !i.checkValidity());
+    if (bad.length) { $('#ferr').hidden = false; $('#ferr').textContent = 'Please complete: ' + bad.map(i => (i.labels?.[0]?.textContent || 'terms').replace(/,.*/, '').trim()).join(', ') + '.'; bad[0].focus(); return; }
+    const name = $('#f_name').value;
+    if (tab === 'collectors') { store.set('user', { name, email: $('#f_email').value, role: 'Collector' }); location.href = 'account.html'; return; }
+    const apps = get('apps', []); const d = new Date();
+    apps.unshift({ id: 'AP-' + (312 + apps.length), name, type: tab === 'artists' ? 'Artist' : 'Gallery', level: $('#f_level').value.replace(' artist', ''), city: $('#f_city').value, date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, link: $('#f_link').value.replace(/^https?:\/\//, ''), medium: $('#f_med')?.value || 'Mixed', status: 'New' });
+    store.set('apps', apps);
+    $('#fwrap').innerHTML = `<div class="formbox" style="display:block"><form><div class="done"><div class="tick" aria-hidden="true">✓</div><h3>Application sent</h3><p class="muted">Thanks, ${esc(name)}. Our curators will review it and reply by email.</p><p class="sample">Prototype: your application now appears in the <a class="link" href="admin.html#applications">admin panel</a>.</p></div></form></div>`;
+  }
+  addEventListener('hashchange', () => { if (location.hash !== '#apply') render(); });
+  render();
+}
+</script>
+</body>
+</html>

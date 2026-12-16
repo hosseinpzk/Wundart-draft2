@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artworks for sale</title>
+<meta name="claude:search" content="Catalogue page of the Wundart redesign prototype. Collectors search and filter original artworks by medium, price, size, orientation and location, sort them, page through results and save or add works to the cart.">
+<meta name="description" content="Original contemporary artworks for sale: paintings, photography, sculpture, prints and works on paper from curated artists and galleries.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232639c9%22/%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%224%22 fill=%22%23ffd447%22/%3E%3Cpath d=%22M6 8l4 14 4-10 4 10 4-14%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<script>{const d=document.documentElement;let t="light";try{t=localStorage.getItem("wd_theme")||"light"}catch{}window.__wdt=t;d.dataset.theme=t;new MutationObserver(()=>{if(d.dataset.theme!==window.__wdt)d.dataset.theme=window.__wdt}).observe(d,{attributes:true,attributeFilter:["data-theme"]})}</script>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding-block:28px 20px}
+.top h1{margin:0}
+.lay{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding-bottom:64px}
+.filters{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+.filters fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0}
+.filters legend{font-weight:700;padding:0;margin-bottom:8px}
+.filters .range{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bar select{width:auto;min-width:190px}
+.active{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.active:empty{display:none}
+.pager{display:flex;gap:6px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+.pager button{min-width:44px;height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r);font:600 15px var(--sans);cursor:pointer}
+.pager button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fbtn,.fclose{display:none}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.fbtn{display:inline-flex}
+ .filters{position:fixed;inset:0;top:0;max-height:none;background:var(--bg);z-index:60;padding:20px 20px 100px;display:none}
+ .filters.open{display:block}.fclose{display:flex;position:sticky;bottom:0;margin-top:16px;width:100%}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main class="wrap">
+  <div class="top">
+    <div><p class="crumbs" style="padding:0 0 6px"><a href="index.html">Home</a> / Artworks</p><h1>Artworks</h1></div>
+    <form id="qform" style="display:flex;gap:8px;flex:1 1 320px;max-width:480px" role="search"><input id="q" type="search" placeholder="Search title, artist, city or medium" aria-label="Search artworks"><button class="btn" type="submit">Search</button></form>
+  </div>
+  <div class="lay">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <fieldset><legend>Medium</legend><div id="fmed"></div></fieldset>
+      <fieldset><legend>Price (€)</legend><div class="range"><input id="pmin" type="number" min="0" inputmode="numeric" placeholder="Min" aria-label="Minimum price"><input id="pmax" type="number" min="0" inputmode="numeric" placeholder="Max" aria-label="Maximum price"></div></fieldset>
+      <fieldset><legend>Size</legend>
+        <label class="check"><input type="checkbox" name="size" value="S"> Small, under 50 cm</label>
+        <label class="check"><input type="checkbox" name="size" value="M"> Medium, 50 to 100 cm</label>
+        <label class="check"><input type="checkbox" name="size" value="L"> Large, over 100 cm</label></fieldset>
+      <fieldset><legend>Orientation</legend>
+        <label class="check"><input type="checkbox" name="ori" value="Portrait"> Portrait</label>
+        <label class="check"><input type="checkbox" name="ori" value="Landscape"> Landscape</label>
+        <label class="check"><input type="checkbox" name="ori" value="Square"> Square</label></fieldset>
+      <fieldset><legend>Artist based in</legend><div id="fcountry"></div></fieldset>
+      <fieldset><legend>Availability</legend><label class="check"><input type="checkbox" id="avail"> Hide sold and reserved</label></fieldset>
+      <button class="btn ghost" type="button" id="reset" style="width:100%">Clear all filters</button>
+      <button class="btn fclose" type="button" id="fclose">Show results</button>
+    </aside>
+    <section aria-label="Results">
+      <div class="bar"><span id="count" aria-live="polite"></span>
+        <div style="display:flex;gap:8px;align-items:center"><button class="btn ghost sm fbtn" type="button" id="fopen">Filters</button>
+        <label for="sort" class="small" style="margin:0">Sort</label><select id="sort"><option value="new">Newest first</option><option value="liked">Most liked</option><option value="asc">Price, low to high</option><option value="desc">Price, high to low</option></select></div></div>
+      <div class="active" id="active"></div>
+      <div class="cards" id="grid"></div>
+      <nav class="pager" id="pager" aria-label="Pages"></nav>
+      <p class="sample" style="text-align:center;margin-top:20px">Sample catalogue: artworks and prices are invented for this prototype.</p>
+    </section>
+  </div>
+</main>
+<footer id="ft"></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+{
+  const { D, $, $$, esc, card, artist } = UI;
+  const meds = [...new Set(D.artworks.map(a => a.medium))];
+  const countries = [...new Set(D.artists.map(a => a.country))];
+  $('#fmed').innerHTML = meds.map(m => `<label class="check"><input type="checkbox" name="med" value="${esc(m)}"> ${esc(m)} <span class="muted small">${D.artworks.filter(a => a.medium === m).length}</span></label>`).join('');
+  $('#fcountry').innerHTML = countries.map(c => `<label class="check"><input type="checkbox" name="cty" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+  const PER = 12; let pageN = 1;
+  const vals = n => $$(`input[name=${n}]:checked`).map(i => i.value);
+  const sizeOf = a => { const m = Math.max(a.w, a.h); return m < 50 ? 'S' : m <= 100 ? 'M' : 'L'; };
+  const oriOf = a => a.w === a.h ? 'Square' : a.w > a.h ? 'Landscape' : 'Portrait';
+
+  /* presets from links like artworks.html#painting or #under-500 */
+  const presets = { 'under-500': [0, 500], '500-1500': [500, 1500], '1500-5000': [1500, 5000], 'over-5000': [5000, ''] };
+  function applyHash() {
+    const h = location.hash.slice(1);
+    if (presets[h]) { $('#pmin').value = presets[h][0] || ''; $('#pmax').value = presets[h][1]; }
+    const m = meds.find(x => x.toLowerCase().replace(/ /g, '-') === h);
+    if (m) $$('input[name=med]').forEach(i => i.checked = i.value === m);
+  }
+  try { const q = sessionStorage.getItem('wd_q'); if (q) { $('#q').value = q; sessionStorage.removeItem('wd_q'); } } catch { }
+  applyHash();
+
+  function render() {
+    const q = $('#q').value.trim().toLowerCase(), med = vals('med'), sz = vals('size'), ori = vals('ori'), cty = vals('cty');
+    const min = +$('#pmin').value || 0, max = +$('#pmax').value || Infinity, av = $('#avail').checked;
+    let list = D.artworks.filter(a => {
+      const ar = artist(a.artist);
+      return (!q || [a.title, ar.name, ar.city, a.medium, a.material].join(' ').toLowerCase().includes(q))
+        && (!med.length || med.includes(a.medium)) && (!sz.length || sz.includes(sizeOf(a))) && (!ori.length || ori.includes(oriOf(a)))
+        && (!cty.length || cty.includes(ar.country)) && a.price >= min && a.price <= max && (!av || a.status === 'Available');
+    });
+    const s = $('#sort').value;
+    list.sort(s === 'asc' ? (a, b) => a.price - b.price : s === 'desc' ? (a, b) => b.price - a.price : s === 'liked' ? (a, b) => b.likes - a.likes : (a, b) => b.added.localeCompare(a.added));
+    const pages = Math.max(1, Math.ceil(list.length / PER)); pageN = Math.min(pageN, pages);
+    $('#count').textContent = `${list.length} artwork${list.length === 1 ? '' : 's'}`;
+    $('#grid').innerHTML = list.length ? list.slice((pageN - 1) * PER, pageN * PER).map(card).join('') : `<div class="empty" style="grid-column:1/-1"><h3>No artworks match these filters</h3><p>Try a wider price range or fewer filters.</p><button class="btn" type="button" onclick="document.getElementById('reset').click()">Clear all filters</button></div>`;
+    $('#pager').innerHTML = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button type="button" data-p="${i + 1}" ${i + 1 === pageN ? 'aria-current="true"' : ''} aria-label="Page ${i + 1}">${i + 1}</button>`).join('') : '';
+    const chips = [];
+    if (q) chips.push(['q', `“${q}”`]);
+    [...med, ...sz.map(x => ({ S: 'Small', M: 'Medium', L: 'Large' }[x])), ...ori, ...cty].forEach(v => chips.push(['v', v]));
+    if (min || max < Infinity) chips.push(['p', `€${min} to ${max < Infinity ? '€' + max : 'any'}`]);
+    if (av) chips.push(['av', 'Available only']);
+    $('#active').innerHTML = chips.map(([k, t]) => `<button class="chip on" type="button" data-k="${k}" data-t="${esc(t)}" aria-label="Remove filter ${esc(t)}">${esc(t)} ×</button>`).join('');
+    $('#fopen').textContent = chips.length ? `Filters (${chips.length})` : 'Filters';
+  }
+  $('#filters').addEventListener('input', () => { pageN = 1; render(); });
+  $('#sort').onchange = render;
+  $('#qform').onsubmit = e => { e.preventDefault(); pageN = 1; render(); };
+  $('#q').addEventListener('input', () => { pageN = 1; render(); });
+  $('#pager').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { pageN = +b.dataset.p; render(); scrollTo({ top: 0, behavior: 'smooth' }); } };
+  $('#active').onclick = e => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    const k = b.dataset.k;
+    if (k === 'q') $('#q').value = ''; else if (k === 'p') { $('#pmin').value = ''; $('#pmax').value = ''; } else if (k === 'av') $('#avail').checked = false;
+    else { const t = b.dataset.t, map = { Small: 'S', Medium: 'M', Large: 'L' }; $$('#filters input[type=checkbox]').forEach(i => { if (i.value === t || i.value === map[t]) i.checked = false; }); }
+    render();
+  };
+  $('#reset').onclick = () => { $$('#filters input').forEach(i => i.type === 'checkbox' ? i.checked = false : i.value = ''); $('#q').value = ''; render(); };
+  $('#fopen').onclick = () => $('#filters').classList.add('open');
+  $('#fclose').onclick = () => $('#filters').classList.remove('open');
+  addEventListener('hashchange', () => { applyHash(); render(); });
+  render();
+}
+</script>
+</body>
+</html>
