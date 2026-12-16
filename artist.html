@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist profile</title>
+<meta name="claude:search" content="Artist profile page of the Wundart redesign prototype, with the artist's portrait initials, bio, city, gallery, follow and message buttons, available works and a short exhibition history on an ultramarine banner.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232639c9%22/%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%224%22 fill=%22%23ffd447%22/%3E%3Cpath d=%22M6 8l4 14 4-10 4 10 4-14%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<script>{const d=document.documentElement;let t="light";try{t=localStorage.getItem("wd_theme")||"light"}catch{}window.__wdt=t;d.dataset.theme=t;new MutationObserver(()=>{if(d.dataset.theme!==window.__wdt)d.dataset.theme=window.__wdt}).observe(d,{attributes:true,attributeFilter:["data-theme"]})}</script>
+
+<style>
+.ph{background:var(--wall);color:#fff}
+.ph .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding-block:40px}
+.ph h1{margin:0 0 6px}
+.ph .acts{display:flex;gap:10px;flex-wrap:wrap}
+.ph .av{border:4px solid #fff}
+.stats{display:flex;gap:28px;margin-top:14px;flex-wrap:wrap}
+.stats b{display:block;font:italic 500 28px var(--serif)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding-block:44px 64px}
+.side{border-left:1px solid var(--line);padding-left:28px}
+.side h3{font-family:var(--sans);font-size:16px;font-weight:700;margin-top:24px}
+.side ul{padding-left:18px;color:var(--mute);margin:0}
+@media(max-width:860px){.ph .wrap{grid-template-columns:1fr}.body{grid-template-columns:1fr}.side{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<section class="ph"><div class="wrap" id="ph"></div></section>
+<main class="wrap body"><div><div class="sechd"><h2>Available works</h2><span class="muted" id="n"></span></div><div class="cards" id="works"></div></div><aside class="side" id="side"></aside></main>
+<footer id="ft"></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+{
+  const { D, $, esc, card, avatar, gallery, get, toggleFollow, toast } = UI;
+  function render() {
+    const a = D.artists.find(x => x.id === location.hash.slice(1)) || D.artists[0], g = gallery(a.gallery), ws = D.artworks.filter(w => w.artist === a.id), on = get('follow', []).includes(a.id);
+    document.title = `${a.name}, artist`;
+    $('#ph').innerHTML = `${avatar(a, 1)}<div><p style="margin:0 0 6px;opacity:.85">${esc(a.medium)}, ${esc(a.level.toLowerCase())} artist</p><h1>${esc(a.name)}</h1><span>${esc(a.city)}, ${esc(a.country)}${g ? `, represented by <a href="galleries.html#${g.id}" style="color:#fff">${esc(g.name)}</a>` : ''}</span>
+      <div class="stats"><span><b>${ws.length}</b>works</span><span><b>${a.likes + (on ? 1 : 0)}</b>followers</span><span><b>${a.born}</b>born</span></div></div>
+      <div class="acts"><button class="btn ${on ? 'sun' : 'light'}" type="button" id="fol" aria-pressed="${on}">${on ? 'Following' : 'Follow'}</button><a class="btn light" href="artwork.html#${ws[0].id}">Message</a></div>`;
+    $('#fol').onclick = () => { const v = toggleFollow(a.id); toast(v ? `Following ${a.name}.` : `Unfollowed ${a.name}.`); render(); };
+    $('#n').textContent = `${ws.filter(w => w.status === 'Available').length} available`;
+    $('#works').innerHTML = ws.map(card).join('');
+    $('#side').innerHTML = `<h2 style="font-size:28px">About</h2><p>${esc(a.bio)}</p>
+      <h3>Selected exhibitions</h3><ul><li>2026, group show, ${esc(g ? g.name : 'Spazio Brera Nove')}</li><li>2025, open studios, ${esc(a.city)}</li><li>2024, young art fair, Milan</li></ul><p class="sample" style="margin-top:10px">Sample exhibition history.</p>
+      <h3>Hashtags</h3><div class="chips">${[a.medium, a.city, a.level].map(t => `<a class="chip" href="artworks.html">#${esc(t.toLowerCase().replace(/ /g, ''))}</a>`).join('')}</div>`;
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', render); render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Wundart account</title>
+<meta name="claude:search" content="Account dashboard of the Wundart redesign prototype. Collectors see their wishlist, followed artists, orders with tracking, messages and collection; artists also manage their studio: upload artworks within their plan limit, follow sales and payouts, and change subscription plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232639c9%22/%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%224%22 fill=%22%23ffd447%22/%3E%3Cpath d=%22M6 8l4 14 4-10 4 10 4-14%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<script>{const d=document.documentElement;let t="light";try{t=localStorage.getItem("wd_theme")||"light"}catch{}window.__wdt=t;d.dataset.theme=t;new MutationObserver(()=>{if(d.dataset.theme!==window.__wdt)d.dataset.theme=window.__wdt}).observe(d,{attributes:true,attributeFilter:["data-theme"]})}</script>
+
+<style>
+.acc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-block:28px 72px}
+.side{position:sticky;top:90px;align-self:start}
+.side .me{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.side nav{display:grid;gap:2px}
+.side nav a{padding:11px 12px;border-radius:var(--r);text-decoration:none;font-weight:500;display:flex;justify-content:space-between}
+.side nav a:hover{background:var(--stone)}
+.side nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.side nav .grp{font-size:13px;color:var(--mute);padding:16px 12px 4px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-bottom:32px}
+.kpi{background:var(--stone);border-radius:6px;padding:18px}
+.kpi b{display:block;font:italic 500 36px/1.1 var(--serif);color:var(--ultra-ink)}
+.ord{border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:14px;display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:center}
+.ord .art{padding:12%}
+.track{display:flex;gap:4px;margin-top:10px}.track i{flex:1;height:5px;border-radius:3px;background:var(--line)}.track i.on{background:var(--ultra-ink)}
+.msg{border-bottom:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.meter{height:10px;background:var(--stone);border-radius:5px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--ultra)}
+.upl{border:2px dashed var(--line);border-radius:6px;padding:20px;text-align:center;cursor:pointer;display:block}
+.upl img{max-height:180px;margin:0 auto}
+.bars{display:flex;align-items:end;gap:8px;height:160px;border-bottom:1px solid var(--line);padding-top:10px}
+.bars div{flex:1;background:var(--ultra);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.bars span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute)}
+.bars em{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font:600 13px var(--sans);font-style:normal;white-space:nowrap}
+@media(max-width:860px){.acc{grid-template-columns:1fr}.side{position:static}.side nav{display:flex;overflow-x:auto;gap:4px}.side nav a{flex:none}.side nav .grp{display:none}.ord{grid-template-columns:70px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main class="wrap" id="main"></main>
+<div class="modal" id="addm" role="dialog" aria-modal="true" aria-labelledby="add-h"><div style="max-width:640px"><button class="ic x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" style="stroke:currentColor;stroke-width:1.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h3 id="add-h">Add an artwork</h3>
+<form id="addf"><label class="upl" for="w_img"><span id="w_prev">Drop a photo here or tap to choose.<br><span class="small muted">JPG or PNG, at least 1600 px on the long side.</span></span></label><input id="w_img" type="file" accept="image/*" hidden>
+<div class="field" style="margin-top:14px"><label for="w_title">Title</label><input id="w_title" required></div>
+<div class="grid2"><div class="field"><label for="w_med">Category</label><select id="w_med"><option>Painting</option><option>Photography</option><option>Sculpture</option><option>Works on paper</option><option>Mixed media</option><option>Print</option></select></div><div class="field"><label for="w_mat">Materials</label><input id="w_mat" placeholder="Oil on linen" required></div></div>
+<div class="grid2"><div class="field"><label for="w_w">Width (cm)</label><input id="w_w" type="number" min="1" required inputmode="decimal"></div><div class="field"><label for="w_h">Height (cm)</label><input id="w_h" type="number" min="1" required inputmode="decimal"></div></div>
+<div class="grid2"><div class="field"><label for="w_year">Year</label><input id="w_year" type="number" min="1900" max="2030" value="2026"></div><div class="field"><label for="w_price">Price (€)</label><input id="w_price" type="number" min="50" required inputmode="numeric"><p class="small muted" id="w_net" style="margin:4px 0 0"></p></div></div>
+<div class="field"><label for="w_desc">Description</label><textarea id="w_desc" rows="3"></textarea></div>
+<button class="btn" type="submit" style="width:100%">Send for review</button><p class="sample" style="margin-top:8px">New works go to the admin queue before they appear in the catalogue.</p></form></div></div>
+<footer id="ft"></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+{
+  const { D, $, $$, esc, eur, date, work, artist, framed, card, avatar, get, store, toast } = UI;
+  const user = get('user', null);
+  if (!user) {
+    $('#main').innerHTML = `<div class="empty" style="padding-block:80px"><h1>Sign in to see your account</h1><p>Your wishlist, orders and messages live here.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="login.html">Sign in</a><button class="btn ghost" type="button" id="demo">Open demo collector</button></div></div>`;
+    $('#demo').onclick = () => { store.set('user', { name: 'Giulia Rossi', email: 'giulia@example.com', role: 'Collector' }); location.reload(); };
+  } else {
+    const isArtist = user.role === 'Artist', me = isArtist ? artist(user.artist) : null;
+    const sampleOrders = [{ id: 'WD-1031', date: '2026-10-02', works: ['a117'], work: 'a117', total: 845, status: 'Delivered', ship: 'Delivered' }];
+    const orders = () => [...get('myorders', []), ...sampleOrders];
+    const nav = [['overview', 'Overview'], ['wishlist', 'Wishlist'], ['following', 'Following'], ['orders', 'Orders'], ['messages', 'Messages'], ['collection', 'Collection'], ['profile', 'Profile']];
+    const anav = [['studio', 'My artworks'], ['sales', 'Sales and payouts'], ['plan', 'Plan']];
+    const views = {
+      overview() {
+        const w = get('wish', []), f = get('follow', []);
+        return `<h1>Hello, ${esc(user.name.split(' ')[0])}</h1><p class="muted">${isArtist ? 'Your studio and your collection in one place.' : 'Here is what is new from the artists you follow.'}</p>
+          <div class="kpis">${isArtist ? `<div class="kpi"><b>${studio().length}</b>artworks live</div><div class="kpi"><b>${eur(6840)}</b>sold this year</div><div class="kpi"><b>2</b>unread messages</div><div class="kpi"><b>Gold</b>current plan</div>` : `<div class="kpi"><b>${w.length}</b>saved works</div><div class="kpi"><b>${f.length}</b>following</div><div class="kpi"><b>${orders().length}</b>orders</div><div class="kpi"><b>${get('msgs', []).length}</b>conversations</div>`}</div>
+          <div class="sechd"><h2 style="font-size:30px">Picked for you</h2><a class="link" href="artworks.html">Browse all</a></div><div class="cards">${D.artworks.filter(a => a.status === 'Available' && !w.includes(a.id)).sort((a, b) => (f.includes(b.artist) - f.includes(a.artist)) || b.likes - a.likes).slice(0, 4).map(card).join('')}</div>
+          <p class="sample" style="margin-top:14px">Picks are based on the artists you follow and the works you save.</p>`;
+      },
+      wishlist() { const w = get('wish', []); return `<h1>Wishlist</h1>` + (w.length ? `<div class="cards">${w.map(work).filter(Boolean).map(card).join('')}</div>` : `<div class="empty"><h3>No saved works yet</h3><p>Tap the heart on any artwork to save it here.</p><a class="btn" href="artworks.html">Browse artworks</a></div>`); },
+      following() {
+        const f = get('follow', []), ps = [...D.artists, ...D.galleries].filter(p => f.includes(p.id));
+        return `<h1>Following</h1>` + (ps.length ? ps.map(p => `<div class="msg">${avatar(p)}<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><b>${esc(p.name)}</b><br><span class="muted small">${esc(p.city)}, ${p.medium ? esc(p.medium) : 'Gallery'}</span></div><a class="btn ghost sm" href="${p.medium ? 'artist.html#' + p.id : 'galleries.html#' + p.id}">View</a></div></div>`).join('') : `<div class="empty"><h3>You are not following anyone yet</h3><p>Follow artists and galleries to see their new works first.</p><a class="btn" href="artists.html">Find artists</a></div>`);
+      },
+      orders() {
+        const steps = ['Paid', 'Packed', 'In transit', 'Delivered'];
+        return `<h1>Orders</h1>` + orders().map(o => { const a = work(o.work), lvl = o.ship === 'Delivered' ? 4 : o.ship === 'In transit' ? 3 : 1;
+          return `<div class="ord"><a href="artwork.html#${a.id}">${framed(a)}</a><div><b>${esc(o.id)}</b> <span class="muted small">${date(o.date)}</span><br>${o.works.map(id => esc(work(id).title)).join(', ')}<div class="track" aria-label="Status: ${steps[lvl - 1]}">${steps.map((_, i) => `<i class="${i < lvl ? 'on' : ''}"></i>`).join('')}</div><span class="small muted">${steps[lvl - 1]}${o.status === 'Awaiting transfer' ? ', waiting for your bank transfer' : ''}</span></div><b>${eur(o.total)}</b></div>`; }).join('');
+      },
+      messages() {
+        const m = get('msgs', []);
+        const sample = [{ to: 'r4', work: 'a110', topic: 'Framing or hanging', text: 'Hi Giulia, the piece is light enough for a shelf, no fixing needed. Happy to send more photos.', at: '12/12/2026, 10:14', reply: true }];
+        return `<h1>Messages</h1>` + [...m, ...sample].map(x => { const ar = artist(x.to); return `<div class="msg">${avatar(ar)}<div><b>${x.reply ? esc(ar.name) + ' replied' : 'You to ' + esc(ar.name)}</b> <span class="muted small">${esc(x.at)}</span><p style="margin:4px 0" class="muted small">${esc(x.topic)}, about <a class="link" href="artwork.html#${x.work}">${esc(work(x.work).title)}</a></p><p style="margin:0">${esc(x.text)}</p></div></div>`; }).join('');
+      },
+      collection() { const ids = orders().flatMap(o => o.works); return `<h1>Your collection</h1><label class="check" style="margin-bottom:20px"><input type="checkbox" id="pub"> Show my collection on my public profile</label><div class="cards">${ids.map(work).map(a => framed(a) && `<a href="artwork.html#${a.id}" style="text-decoration:none">${framed(a)}<p class="card" style="margin-top:8px"><span class="t" style="font:italic 19px var(--serif)">${esc(a.title)}</span><br><span class="muted small">${esc(artist(a.artist).name)}</span></p></a>`).join('')}</div>`; },
+      profile() {
+        return `<h1>Profile</h1><form id="pf" style="max-width:560px"><div class="field"><label for="p_name">Name</label><input id="p_name" value="${esc(user.name)}" autocomplete="name"></div><div class="field"><label for="p_email">Email</label><input id="p_email" type="email" value="${esc(user.email)}" autocomplete="email"></div>
+          <fieldset style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:600;font-size:14px;margin-bottom:6px">Emails</legend><label class="check"><input type="checkbox" checked> New works from artists I follow</label><label class="check"><input type="checkbox" checked> Weekly proposals picked for me</label><label class="check"><input type="checkbox"> Wundart news and events</label></fieldset>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Save changes</button><button class="btn ghost" type="button" id="out">Sign out</button></div></form>`;
+      },
+      studio() {
+        const list = studio(), lim = 9999;
+        return `<div class="sechd"><div><h1 style="margin:0">My artworks</h1><p class="muted" style="margin:0">Gold plan, unlimited artworks</p></div><button class="btn" type="button" id="addb">Add an artwork</button></div>
+          <div class="scroll"><table class="stack"><thead><tr><th>Artwork</th><th>Price</th><th>Status</th><th>Likes</th><th></th></tr></thead><tbody>${list.map(a => `<tr><td><div style="display:flex;gap:12px;align-items:center"><div style="width:56px">${a.img ? `<img src="${a.img}" alt="">` : framed(a)}</div><div><b>${esc(a.title)}</b><br><span class="small muted">${a.w}×${a.h} cm, ${esc(a.material)}</span></div></div></td><td>${eur(a.price)}</td><td><span class="tag ${a.status === 'Sold' ? 'sold' : a.status === 'In review' ? 'res' : ''}">${a.status}</span></td><td>${a.likes ?? 0}</td><td>${a.status === 'Available' ? `<a class="link small" href="artwork.html#${a.id}">View</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+      },
+      sales() {
+        const m = [['Jul', 0], ['Aug', 1200], ['Sep', 0], ['Oct', 2900], ['Nov', 980], ['Dec', 1760]], mx = Math.max(...m.map(x => x[1]));
+        return `<h1>Sales and payouts</h1><div class="kpis"><div class="kpi"><b>${eur(6840)}</b>sales in 6 months</div><div class="kpi"><b>${eur(5472)}</b>your 80% share</div><div class="kpi"><b>${eur(1408)}</b>next payout, 29 Dec</div></div>
+          <h2 style="font-size:24px;font-family:var(--sans);font-weight:700">Monthly sales</h2><div class="bars" style="margin-bottom:40px">${m.map(([l, v]) => `<div style="height:${v / mx * 100}%"><em>${v ? eur(v) : ''}</em><span>${l}</span></div>`).join('')}</div>
+          <h2 style="font-size:24px;font-family:var(--sans);font-weight:700">Payouts</h2><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Artwork</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+          <tr><td>29 Dec 2026</td><td>Leaves after rain</td><td>Bank transfer</td><td>${eur(1408)}</td><td><span class="tag res">Scheduled</span></td></tr><tr><td>18 Nov 2026</td><td>Verde silenzio</td><td>PayPal</td><td>${eur(784)}</td><td><span class="tag">Paid</span></td></tr><tr><td>21 Oct 2026</td><td>Laguna, mattino</td><td>Bank transfer</td><td>${eur(2320)}</td><td><span class="tag">Paid</span></td></tr></tbody></table></div><p class="sample">Sample figures. Payouts are sent 14 business days after the buyer receives the work.</p>`;
+      },
+      plan() {
+        const cur = get('plan', 'Gold'), used = studio().length;
+        return `<h1>Plan</h1><p>You are on <b>${cur}</b>. ${used} artworks in use.</p><div class="meter"><i style="width:${cur === 'Gold' ? 15 : Math.min(100, used / (cur === 'Silver' ? 20 : 3) * 100)}%"></i></div>
+          <div class="kpis" style="margin-top:24px">${D.plans.artist.map(p => `<div class="kpi" style="${p.name === cur ? 'outline:2px solid var(--ultra-ink)' : ''}"><b>${p.m ? '€' + p.m : 'Free'}</b>${p.name}, ${p.works.toLowerCase()}${p.m ? ' a month' : ''}<br><button class="btn ${p.name === cur ? '' : 'ghost'} sm" type="button" data-plan="${p.name}" style="margin-top:12px" ${p.name === cur ? 'disabled' : ''}>${p.name === cur ? 'Current plan' : 'Switch to ' + p.name}</button></div>`).join('')}</div><p class="sample">Prototype: no payment is taken when switching plans.</p>`;
+      }
+    };
+    function studio() { const ov = store.get('adm_aw', {}); return [...get('myworks', []).map(w => ({ ...w, ...(ov[w.id] || {}) })), ...D.artworks.filter(a => a.artist === user.artist && !String(a.id).startsWith('u'))]; }
+    function render() {
+      const all = isArtist ? [...nav, ...anav] : nav, h = location.hash.slice(1), v = all.find(x => x[0] === h) ? h : 'overview';
+      $('#main').innerHTML = `<div class="acc"><aside class="side"><div class="me">${avatar({ id: me ? me.id : 'u7', name: user.name })}<div><b>${esc(user.name)}</b><br><span class="small muted">${esc(user.role)}</span></div></div>
+        <nav aria-label="Account">${nav.map(([k, t]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${t}${k === 'wishlist' ? `<span>${get('wish', []).length}</span>` : ''}</a>`).join('')}${isArtist ? `<span class="grp">Studio</span>${anav.map(([k, t]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${t}</a>`).join('')}` : ''}</nav></aside><section>${views[v]()}</section></div>`;
+      $('#out')?.addEventListener('click', () => { store.set('user', null); location.href = 'index.html'; });
+      $('#pf')?.addEventListener('submit', e => { e.preventDefault(); user.name = $('#p_name').value; user.email = $('#p_email').value; store.set('user', user); toast('Profile saved.'); render(); });
+      $('#pub')?.addEventListener('change', e => toast(e.target.checked ? 'Your collection is now public.' : 'Your collection is private.'));
+      $('#addb')?.addEventListener('click', () => $('#addm').classList.add('open'));
+      $$('[data-plan]').forEach(b => b.onclick = () => { store.set('plan', b.dataset.plan); toast(`Switched to ${b.dataset.plan}.`); render(); });
+      scrollTo(0, 0);
+    }
+    let img = '';
+    $('#w_img').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { img = r.result; $('#w_prev').innerHTML = `<img src="${img}" alt="Preview of the uploaded artwork">`; }; r.readAsDataURL(f); };
+    $('#w_price').oninput = e => $('#w_net').textContent = e.target.value ? `You receive ${eur(e.target.value * .8)} after the 20% commission.` : '';
+    $('#addf').onsubmit = e => {
+      e.preventDefault(); const f = e.target; if (!f.checkValidity()) return f.reportValidity();
+      const list = get('myworks', []);
+      list.unshift({ id: 'u' + Date.now(), title: $('#w_title').value, artist: user.artist, medium: $('#w_med').value, material: $('#w_mat').value, w: +$('#w_w').value, h: +$('#w_h').value, year: +$('#w_year').value, price: +$('#w_price').value, status: 'In review', likes: 0, style: 'field', pal: 'ultra', img: img.length < 400000 ? img : '' });
+      store.set('myworks', list); f.reset(); img = ''; $('#w_prev').textContent = 'Drop a photo here or tap to choose.'; $('#addm').classList.remove('open'); toast('Sent for review. Our curators usually reply within 2 days.'); location.hash = 'studio'; render();
+    };
+    addEventListener('hashchange', render); render();
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artwork details</title>
+<meta name="claude:search" content="Artwork detail page of the Wundart redesign prototype. A framed work is shown on a gallery wall with a real-scale view above a sofa, price, size, material, shipping estimate, add to cart, wishlist and a form to message the artist, followed by more works by the same artist.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232639c9%22/%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%224%22 fill=%22%23ffd447%22/%3E%3Cpath d=%22M6 8l4 14 4-10 4 10 4-14%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<script>{const d=document.documentElement;let t="light";try{t=localStorage.getItem("wd_theme")||"light"}catch{}window.__wdt=t;d.dataset.theme=t;new MutationObserver(()=>{if(d.dataset.theme!==window.__wdt)d.dataset.theme=window.__wdt}).observe(d,{attributes:true,attributeFilter:["data-theme"]})}</script>
+
+<style>
+.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,64px);padding-block:16px 56px}
+.stage{background:var(--stone);position:relative;aspect-ratio:5/4;display:grid;place-items:center;overflow:hidden}
+.stage .art{background:none;aspect-ratio:auto;width:100%;height:100%;padding:9%}
+.stage .art .frame{max-height:100%}
+.views{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.room{position:absolute;inset:0;background:linear-gradient(#e4e0d8 0 78%,#b9a68a 78%);display:none}
+.room.on{display:block}
+.room .piece{position:absolute;bottom:42%;transform:translateX(-50%);left:50%;box-shadow:6px 10px 16px -6px rgba(0,0,0,.45)}
+.room .piece.fr{background:#fff;border:2px solid #1d1d1d;padding:3%}
+.room .sofa{position:absolute;left:50%;transform:translateX(-50%);bottom:12%;width:55.6%}
+.room .note{position:absolute;left:12px;bottom:10px;font-size:13px;background:rgba(255,255,255,.85);padding:4px 8px;border-radius:3px;color:#15151a}
+.info h1{font-style:italic;margin-bottom:12px}
+.who{display:flex;gap:12px;align-items:center;text-decoration:none;margin-bottom:22px}
+.who .av{width:44px;height:44px;font-size:16px}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 22px;font-size:15px}
+.specs dt{color:var(--mute)}.specs dd{margin:0}
+.price{font:600 32px var(--sans);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.buy{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.buy .btn{flex:1 1 180px}
+.ship{background:var(--stone);padding:16px;border-radius:var(--r);margin:18px 0}
+.ship .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ship select{flex:1 1 160px;width:auto}
+.perks{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px;font-size:15px}
+.perks li::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ultra-ink);margin-right:10px;vertical-align:middle}
+@media(max-width:860px){.pd{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main class="wrap">
+  <p class="crumbs" id="crumbs"><a href="index.html">Home</a> / <a href="artworks.html">Artworks</a></p>
+  <div class="pd" id="pd"></div>
+</main>
+<section class="band stone"><div class="wrap"><div class="sechd"><h2 id="more-h">More by this artist</h2></div><div class="cards" id="more"></div></div></section>
+<section class="band"><div class="wrap"><div class="sechd"><h2>Similar works</h2><a class="btn ghost sm" id="simlink" href="artworks.html">See all</a></div><div class="cards" id="sim"></div></div></section>
+
+<div class="modal" id="msg" role="dialog" aria-modal="true" aria-labelledby="msg-h"><div>
+  <button class="ic x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" style="stroke:currentColor;stroke-width:1.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h3 id="msg-h">Message the artist</h3><p class="muted small" id="msg-sub"></p>
+  <form id="mform"><div class="field"><label for="mtopic">About</label><select id="mtopic"><option>A question about this artwork</option><option>Framing or hanging</option><option>Shipping to my country</option><option>A commission</option></select></div>
+  <div class="field"><label for="mtext">Your message</label><textarea id="mtext" rows="5" required placeholder="Hi, I love this piece. Could you tell me..."></textarea></div>
+  <button class="btn" type="submit" style="width:100%">Send message</button><p class="sample" style="margin-top:10px">Prototype: the message is kept in this browser and shows up under Messages in your account.</p></form>
+</div></div>
+
+<footer id="ft"></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+{
+  const { D, $, esc, eur, artist, work, gallery, framed, svg, card, avatar, I, toast, store, get } = UI;
+  const rates = { Italy: 45, Germany: 85, France: 85, Spain: 85, Netherlands: 95, 'United Kingdom': 140, 'United States': 220, Switzerland: 130, Other: 260 };
+  function render() {
+    const a = work(location.hash.slice(1)) || D.artworks[0], ar = artist(a.artist), g = gallery(a.gallery);
+    document.title = `${a.title} by ${ar.name}`;
+    $('#crumbs').innerHTML = `<a href="index.html">Home</a> / <a href="artworks.html">Artworks</a> / <a href="artworks.html#${a.medium.toLowerCase().replace(/ /g, '-')}">${esc(a.medium)}</a> / ${esc(a.title)}`;
+    const inch = x => (x / 2.54).toFixed(1);
+    const wished = get('wish', []).includes(a.id);
+    /* real-scale room: the scene is 360 cm wide; the sofa is 200 cm */
+    const pw = a.w / 360 * 100;
+    $('#pd').innerHTML = `<div>
+      <div class="stage" id="stage">${framed(a)}
+        <div class="room" id="room" aria-label="${esc(a.title)} shown at real size above a 200 cm sofa">
+          <div class="piece ${a.medium === 'Sculpture' || a.medium === 'Print' ? '' : 'fr'}" style="width:${pw}%">${svg(a)}</div>
+          <svg class="sofa" viewBox="0 0 200 70" aria-hidden="true"><rect x="0" y="18" width="200" height="40" rx="8" fill="#3c4a5c"/><rect x="10" y="4" width="180" height="30" rx="10" fill="#4b5b70"/><rect x="0" y="22" width="18" height="36" rx="7" fill="#33404f"/><rect x="182" y="22" width="18" height="36" rx="7" fill="#33404f"/><rect x="14" y="58" width="6" height="12" fill="#2a2a2a"/><rect x="180" y="58" width="6" height="12" fill="#2a2a2a"/></svg>
+          <span class="note">Sofa 200 cm wide. Artwork shown at scale.</span></div>
+      </div>
+      <div class="views" role="tablist" aria-label="Views"><button class="chip on" type="button" role="tab" aria-selected="true" id="v1">Artwork</button><button class="chip" type="button" role="tab" aria-selected="false" id="v2">View on a wall</button></div>
+    </div>
+    <div class="info">
+      <h1>${esc(a.title)}</h1>
+      <a class="who" href="artist.html#${ar.id}">${avatar(ar)}<span><b>${esc(ar.name)}</b><br><span class="muted small">${esc(ar.city)}, ${esc(ar.country)}${g ? `, represented by ${esc(g.name)}` : ''}</span></span></a>
+      <div class="price">${a.status === 'Sold' ? 'Sold' : eur(a.price)} ${a.status !== 'Available' ? UI.tagFor(a) : ''}</div>
+      <div class="buy">${a.status === 'Available' ? `<button class="btn" type="button" data-add="${a.id}">Add to cart</button>` : `<button class="btn" type="button" disabled>${a.status}</button>`}
+        <button class="btn ghost" type="button" data-wish="${a.id}" aria-pressed="${wished}">Save to wishlist</button></div>
+      <button class="link" type="button" id="ask" style="background:none;border:0;padding:8px 0;cursor:pointer;font:600 15px var(--sans)">Message ${esc(ar.name.split(' ')[0])} about this work</button>
+      <dl class="specs" style="margin-top:18px"><dt>Medium</dt><dd>${esc(a.material)}</dd><dt>Size</dt><dd>${a.w} × ${a.h}${a.medium === 'Sculpture' ? ' × ' + a.depth : ''} cm (${inch(a.w)} × ${inch(a.h)} in)</dd><dt>Year</dt><dd>${a.year}</dd><dt>Category</dt><dd>${esc(a.medium)}</dd><dt>Likes</dt><dd>${a.likes}</dd></dl>
+      <div class="ship"><label for="cty">Estimate shipping to</label><div class="row"><select id="cty">${Object.keys(rates).map(c => `<option>${c}</option>`).join('')}</select><b id="rate"></b></div><p class="sample" style="margin:8px 0 0">Sample rates for the prototype. Insured, door to door.</p></div>
+      <ul class="perks"><li>Certificate of authenticity included</li><li>Packed and insured by professional art handlers</li><li>Exchange and refund under our <a class="link" href="about.html#returns">returns policy</a></li></ul>
+      <details class="qa" open><summary>About the work</summary><p>${esc(a.desc)}</p></details>
+      <details class="qa"><summary>About the artist</summary><p>${esc(ar.bio)}</p></details>
+      <details class="qa"><summary>Shipping and returns</summary><p>Works ship within 5 to 10 business days of payment. The buyer pays shipping, shown before checkout. See the returns policy for exchanges and refunds.</p></details>
+    </div>`;
+    const showRoom = on => { $('#room').classList.toggle('on', on); $('#v1').classList.toggle('on', !on); $('#v2').classList.toggle('on', on); $('#v1').setAttribute('aria-selected', !on); $('#v2').setAttribute('aria-selected', on); };
+    $('#v1').onclick = () => showRoom(false); $('#v2').onclick = () => showRoom(true);
+    const est = () => $('#rate').textContent = eur(rates[$('#cty').value]);
+    $('#cty').onchange = est; est();
+    $('#ask').onclick = () => { $('#msg-sub').textContent = `To ${ar.name}, about “${a.title}”`; $('#msg').classList.add('open'); $('#mtext').focus(); };
+    $('#mform').onsubmit = e => {
+      e.preventDefault();
+      const m = get('msgs', []); m.unshift({ to: ar.id, work: a.id, topic: $('#mtopic').value, text: $('#mtext').value, at: new Date().toLocaleString('en-GB') }); store.set('msgs', m);
+      e.target.reset(); $('#msg').classList.remove('open'); toast(`Message to ${ar.name} saved in your inbox.`);
+    };
+    $('#more-h').textContent = `More by ${ar.name}`;
+    $('#more').innerHTML = D.artworks.filter(x => x.artist === ar.id && x.id !== a.id).map(card).join('');
+    $('#sim').innerHTML = D.artworks.filter(x => x.medium === a.medium && x.artist !== ar.id).slice(0, 4).map(card).join('') || '<p class="muted">No similar works yet.</p>';
+    $('#simlink').href = `artworks.html#${a.medium.toLowerCase().replace(/ /g, '-')}`;
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', render); render();
+}
+</script>
+</body>
+</html>
