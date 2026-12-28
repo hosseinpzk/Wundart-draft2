@@ -70,14 +70,20 @@
 </main>
 <footer id="ft"></footer>
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/live.js"></script>
+<script src="js/public.js"></script>
 <script>
+Wundart.run(() => {
 {
   const { D, $, $$, esc, card, artist } = UI;
   const meds = [...new Set(D.artworks.map(a => a.medium))];
   const countries = [...new Set(D.artists.map(a => a.country))];
   $('#fmed').innerHTML = meds.map(m => `<label class="check"><input type="checkbox" name="med" value="${esc(m)}"> ${esc(m)} <span class="muted small">${D.artworks.filter(a => a.medium === m).length}</span></label>`).join('');
   $('#fcountry').innerHTML = countries.map(c => `<label class="check"><input type="checkbox" name="cty" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+  if(wundartConfig.api) $('#reset').insertAdjacentHTML('beforebegin',
+    ['Width','Height'].map(dim=>`<fieldset><legend>${dim} (cm)</legend><div class="grid2">${['Min','Max'].map(bound=>`<input type="number" min="0" placeholder="${bound}" aria-label="${bound} ${dim}" id="${bound}${dim}">`).join('')}</div></fieldset>`).join(''));
   const PER = 12; let pageN = 1;
   const vals = n => $$(`input[name=${n}]:checked`).map(i => i.value);
   const sizeOf = a => { const m = Math.max(a.w, a.h); return m < 50 ? 'S' : m <= 100 ? 'M' : 'L'; };
@@ -98,6 +104,8 @@
     const q = $('#q').value.trim().toLowerCase(), med = vals('med'), sz = vals('size'), ori = vals('ori'), cty = vals('cty');
     const min = +$('#pmin').value || 0, max = +$('#pmax').value || Infinity, av = $('#avail').checked;
     let list = D.artworks.filter(a => {
+      if(wundartConfig.api && (a.w < +$('#MinWidth').value || a.h < +$('#MinHeight').value ||
+        a.w > (+$('#MaxWidth').value || Infinity) || a.h > (+$('#MaxHeight').value || Infinity))) return false;
       const ar = artist(a.artist);
       return (!q || [a.title, ar.name, ar.city, a.medium, a.material].join(' ').toLowerCase().includes(q))
         && (!med.length || med.includes(a.medium)) && (!sz.length || sz.includes(sizeOf(a))) && (!ori.length || ori.includes(oriOf(a)))
@@ -135,6 +143,7 @@
   addEventListener('hashchange', () => { applyHash(); render(); });
   render();
 }
+});
 </script>
 </body>
 </html>

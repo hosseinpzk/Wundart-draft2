@@ -2,7 +2,8 @@
 window.UI = (() => {
   const D = window.WD;
   /* apply changes made in the admin panel (kept in this browser) so the public pages reflect them */
-  try {
+  const live = !!window.wundartConfig.api;
+  if (!live) try {
     const ov = JSON.parse(localStorage.getItem('wd_adm_aw') || '{}');
     D.artworks.forEach(a => Object.assign(a, ov[a.id] || {}));
     const mine = JSON.parse(localStorage.getItem('wd_myworks') || '[]');
@@ -12,7 +13,7 @@ window.UI = (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const eur = n => '€' + Number(n).toLocaleString('en-GB', { maximumFractionDigits: 0 });
+  const eur = n => '€' + Number(n).toLocaleString('en-GB', { maximumFractionDigits: live ? 2 : 0 });
   const byId = (list, id) => list.find(x => x.id === id);
   const artist = id => byId(D.artists, id);
   const work = id => byId(D.artworks, id);
@@ -20,9 +21,10 @@ window.UI = (() => {
   const date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
 
   /* storage, safe if blocked */
+  const prefix = live ? 'wd_api_' + window.wundartConfig.api + ':' : 'wd_';
   const store = {
-    get(k, f) { try { const v = localStorage.getItem('wd_' + k); return v ? JSON.parse(v) : f; } catch { return f; } },
-    set(k, v) { try { localStorage.setItem('wd_' + k, JSON.stringify(v)); } catch { } mem[k] = v; }
+    get(k, f) { try { const v = localStorage.getItem(prefix + k); return v ? JSON.parse(v) : f; } catch { return f; } },
+    set(k, v) { try { localStorage.setItem(prefix + k, JSON.stringify(v)); } catch { } mem[k] = v; }
   };
   const mem = {};
   const get = (k, f) => mem[k] ?? (mem[k] = store.get(k, f));
@@ -46,6 +48,8 @@ window.UI = (() => {
   let uid = 0;
   function rng(seed) { let a = 0; for (const c of String(seed)) a = (a * 31 + c.charCodeAt(0)) | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function svg(a) {
+    if (live && a.img) return `<img src="${esc(a.img)}" alt="${esc(a.title)}" style="width:100%;height:auto">`;
+    if (live && !a.pal) return '';
     const r = rng(a.id + a.style), W = 300, H = Math.round(300 * a.h / a.w), p = D.PAL[a.pal] || D.PAL.ultra;
     const pick = () => p[1 + Math.floor(r() * (p.length - 1))], bg = p[0], k = 'g' + (++uid), vari = (parseInt(String(a.id).replace(/\D/g, '')) || 0) % 3;
     let s = '';
@@ -129,7 +133,7 @@ window.UI = (() => {
   /* a framed artwork, as it would hang; sculpture stands without a frame */
   function framed(a, cls = '') {
     const sc = a.medium === 'Sculpture';
-    return `<div class="art ${sc ? 'sculp' : ''} ${cls}"><div class="frame ${sc || a.medium === 'Print' ? 'bare' : ''}" style="${a.w >= a.h ? 'width:100%' : `width:${Math.round(100 * a.w / a.h)}%`}">${a.img ? `<img src="${a.img}" alt="${esc(a.title)}" style="width:100%;aspect-ratio:${a.w}/${a.h};object-fit:cover">` : svg(a)}</div></div>`;
+    return `<div class="art ${sc ? 'sculp' : ''} ${cls}"><div class="frame ${sc || a.medium === 'Print' ? 'bare' : ''}" style="${a.w >= a.h ? 'width:100%' : `width:${Math.round(100 * a.w / a.h)}%`}">${a.img ? `<img src="${esc(a.img)}" alt="${esc(a.title)}" style="width:100%;aspect-ratio:${a.w}/${a.h};object-fit:cover">` : svg(a)}</div></div>`;
   }
   const tagFor = a => a.status === 'Sold' ? '<span class="tag sold">Sold</span>' : a.status === 'Reserved' ? '<span class="tag res">Reserved</span>' : (a.added >= '2026-12-01' ? '<span class="tag">New</span>' : '');
   function card(a) {
@@ -138,7 +142,7 @@ window.UI = (() => {
       <div class="acts"><button type="button" data-wish="${a.id}" aria-pressed="${w}" aria-label="Save ${esc(a.title)} to wishlist">${I.heart}</button>${a.status === 'Available' ? `<button type="button" data-add="${a.id}" aria-label="Add ${esc(a.title)} to cart">${I.bag}</button>` : ''}</div></article>`;
   }
   const avColor = id => ['#2639c9', '#b3261e', '#1f5f74', '#c8842b', '#6d8b6a', '#2b3a67', '#a5694f', '#3d3c3a'][parseInt(id.replace(/\D/g, '')) % 8];
-  const avatar = (p, lg) => `<span class="av ${lg ? 'lg' : ''}" style="background:${avColor(p.id)}" aria-hidden="true">${esc(p.name.split(' ').map(x => x[0]).slice(0, 2).join(''))}</span>`;
+  const avatar = (p, lg) => live && p.photo ? `<img class="av ${lg ? 'lg' : ''}" alt="" src="${esc(p.photo)}">` : `<span class="av ${lg ? 'lg' : ''}" style="background:${avColor(p.id)}" aria-hidden="true">${esc(p.name.split(' ').map(x => x[0]).slice(0, 2).join(''))}</span>`;
 
   /* toast */
   let tt;
@@ -153,9 +157,9 @@ window.UI = (() => {
     const c = cart(); const a = work(id);
     if (!a || a.status !== 'Available') return toast('This artwork is not available.');
     if (c.includes(id)) return toast(`${a.title} is already in your cart.`);
-    c.push(id); store.set('cart', c); counts(); toast(`Added ${a.title} to your cart.`);
+    c.push(id); store.set('cart', c); if(live) Wundart.syncCart(); counts(); toast(`Added ${a.title} to your cart.`);
   }
-  function removeFromCart(id) { store.set('cart', cart().filter(x => x !== id)); counts(); }
+  function removeFromCart(id) { store.set('cart', cart().filter(x => x !== id)); if(live) Wundart.syncCart(); counts(); }
   function toggleWish(id) {
     const w = get('wish', []); const on = !w.includes(id);
     store.set('wish', on ? [...w, id] : w.filter(x => x !== id)); counts();

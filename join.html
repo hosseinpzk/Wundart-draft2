@@ -53,8 +53,12 @@
 <section class="band"><div class="wrap" style="max-width:860px"><h2>Questions</h2><div id="faq"></div><p style="margin-top:20px">Still unsure? <a class="link" href="about.html#contact">Contact our team</a>.</p></div></section>
 <footer id="ft"></footer>
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/live.js"></script>
+<script src="js/public.js"></script>
 <script>
+Wundart.run(() => {
 {
   const { D, $, $$, esc, framed, store, get, toast } = UI;
   const C = {
@@ -106,7 +110,7 @@
     ['artists', 'galleries', 'collectors'].forEach(t => $('#t-' + t).setAttribute('aria-selected', t === tab));
     $('#jt').textContent = c.t; $('#js').textContent = c.s; $('#jcta').textContent = c.cta;
     const picks = { artists: ['a101', 'a119', 'a113'], galleries: ['a107', 'a110', 'a116'], collectors: ['a104', 'a114', 'a126'] }[tab];
-    $('#stack').innerHTML = picks.map(id => framed(UI.work(id))).join('');
+    $('#stack').innerHTML = (wundartConfig.api ? D.artworks.slice(0,3) : picks.map(UI.work)).map(a=>framed(a)).join('');
     $('#why').innerHTML = c.why.map(([b, p]) => `<div><b>${b}</b><p>${p}</p></div>`).join('');
     $('#steps').innerHTML = c.steps.map(([b, p]) => `<li><b>${b}</b>${p}</li>`).join('');
     $('#plans-sec').hidden = !c.plans;
@@ -115,7 +119,7 @@
     $('#fwrap').innerHTML = `<form id="f" novalidate>${forms[tab]}<label class="check" style="margin-bottom:16px"><input type="checkbox" id="f_terms" required> I agree to the&nbsp;<a class="link" href="about.html#terms">terms</a>&nbsp;and&nbsp;<a class="link" href="about.html#privacy">privacy policy</a></label><p class="err" id="ferr" hidden></p><button class="btn" type="submit" style="width:100%">${tab === 'collectors' ? 'Create account' : 'Send application'}</button></form>`;
     $('#faq').innerHTML = c.faq.map(([q, a]) => `<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join('');
     $('#likes')?.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); } });
-    $('#f').onsubmit = submit;
+    if (wundartConfig.api) Wundart.join(tab); else $('#f').onsubmit = submit;
     if (h.endsWith('-plans')) $('#plans-sec').scrollIntoView(); else if (h) scrollTo(0, 0);
   }
   function plans() {
@@ -141,6 +145,7 @@
   addEventListener('hashchange', () => { if (location.hash !== '#apply') render(); });
   render();
 }
+});
 </script>
 </body>
 </html>
