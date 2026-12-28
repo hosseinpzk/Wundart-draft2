@@ -74,8 +74,15 @@ td select{min-height:38px;padding:6px 8px;width:auto;font-size:14px}
 </div>
 <div class="modal" id="mod" role="dialog" aria-modal="true" aria-labelledby="mod-h"><div style="max-width:620px"><button class="ic x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" style="stroke:currentColor;stroke-width:1.6;fill:none"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="modb"></div></div></div>
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/live.js"></script>
+<script src="js/public.js"></script>
+<script src="js/commerce.js"></script>
+<script src="js/workspace.js"></script>
+<script src="js/admin.js"></script>
 <script>
+Wundart.run(() => {
 {
   const { D, $, $$, esc, eur, date, work, artist, gallery, framed, avatar, get, store, toast } = UI;
   const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
@@ -247,6 +254,7 @@ td select{min-height:38px;padding:6px 8px;width:auto;font-size:14px}
   });
   render();
 }
+});
 </script>
 </body>
 </html>

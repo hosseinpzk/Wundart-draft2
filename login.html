@@ -40,11 +40,15 @@
   </div></div>
 </main>
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/live.js"></script>
+<script src="js/public.js"></script>
 <script>
+Wundart.run(() => {
 {
   const { $, framed, work, store, toast } = UI;
-  $('#ws').innerHTML = framed(work('a101'));
+  $('#ws').innerHTML = wundartConfig.api ? (UI.D.artworks[0] ? framed(UI.D.artworks[0]) : '') : framed(work('a101'));
   let mode = 'in';
   const set = m => { mode = m; $('#t1').setAttribute('aria-selected', m === 'in'); $('#t2').setAttribute('aria-selected', m === 'up'); $('#lh').textContent = m === 'in' ? 'Welcome back' : 'Create your account'; $('#lbtn').textContent = m === 'in' ? 'Sign in' : 'Create account'; $('#nm').hidden = $('#rl').hidden = m === 'in'; $('#l_name').required = m === 'up'; $('#l_pw').autocomplete = m === 'in' ? 'current-password' : 'new-password'; };
   $('#t1').onclick = () => set('in'); $('#t2').onclick = () => set('up');
@@ -56,6 +60,7 @@
   $('#forgot').onclick = () => toast($('#l_email').value ? `If ${$('#l_email').value} has an account, a reset link is on its way.` : 'Enter your email first, then tap this link.');
   document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { const r = b.dataset.demo; store.set('user', r === 'Artist' ? { name: 'Chiara Valsecchi', email: 'chiara@example.com', role: 'Artist', artist: 'r1' } : { name: 'Giulia Rossi', email: 'giulia@example.com', role: 'Collector' }); location.href = 'account.html'; });
 }
+});
 </script>
 </body>
 </html>

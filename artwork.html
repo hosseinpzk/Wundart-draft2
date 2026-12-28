@@ -58,15 +58,19 @@
 
 <footer id="ft"></footer>
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/live.js"></script>
+<script src="js/public.js"></script>
 <script>
+Wundart.run(() => {
 {
   const { D, $, esc, eur, artist, work, gallery, framed, svg, card, avatar, I, toast, store, get } = UI;
   const rates = { Italy: 45, Germany: 85, France: 85, Spain: 85, Netherlands: 95, 'United Kingdom': 140, 'United States': 220, Switzerland: 130, Other: 260 };
   function render() {
     const a = work(location.hash.slice(1)) || D.artworks[0], ar = artist(a.artist), g = gallery(a.gallery);
     document.title = `${a.title} by ${ar.name}`;
-    $('#crumbs').innerHTML = `<a href="index.html">Home</a> / <a href="artworks.html">Artworks</a> / <a href="artworks.html#${a.medium.toLowerCase().replace(/ /g, '-')}">${esc(a.medium)}</a> / ${esc(a.title)}`;
+    $('#crumbs').innerHTML = `<a href="index.html">Home</a> / <a href="artworks.html">Artworks</a> / <a href="artworks.html#${esc(a.medium.toLowerCase().replace(/ /g, '-'))}">${esc(a.medium)}</a> / ${esc(a.title)}`;
     const inch = x => (x / 2.54).toFixed(1);
     const wished = get('wish', []).includes(a.id);
     /* real-scale room: the scene is 360 cm wide; the sofa is 200 cm */
@@ -101,17 +105,19 @@
     $('#ask').onclick = () => { $('#msg-sub').textContent = `To ${ar.name}, about “${a.title}”`; $('#msg').classList.add('open'); $('#mtext').focus(); };
     $('#mform').onsubmit = e => {
       e.preventDefault();
+      if (wundartConfig.api) return Wundart.quick(ar.id, a.title);
       const m = get('msgs', []); m.unshift({ to: ar.id, work: a.id, topic: $('#mtopic').value, text: $('#mtext').value, at: new Date().toLocaleString('en-GB') }); store.set('msgs', m);
       e.target.reset(); $('#msg').classList.remove('open'); toast(`Message to ${ar.name} saved in your inbox.`);
     };
     $('#more-h').textContent = `More by ${ar.name}`;
     $('#more').innerHTML = D.artworks.filter(x => x.artist === ar.id && x.id !== a.id).map(card).join('');
     $('#sim').innerHTML = D.artworks.filter(x => x.medium === a.medium && x.artist !== ar.id).slice(0, 4).map(card).join('') || '<p class="muted">No similar works yet.</p>';
-    $('#simlink').href = `artworks.html#${a.medium.toLowerCase().replace(/ /g, '-')}`;
+    $('#simlink').href = `artworks.html#${esc(a.medium.toLowerCase().replace(/ /g, '-'))}`;
     scrollTo(0, 0);
   }
   addEventListener('hashchange', render); render();
 }
+});
 </script>
 </body>
 </html>

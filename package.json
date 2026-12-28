@@ -1,0 +1,6 @@
+{
+  "name": "wundart-redesign",
+  "private": true,
+  "scripts": { "start": "node server.mjs", "test": "node --test tests/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}

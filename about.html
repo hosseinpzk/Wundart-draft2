@@ -54,17 +54,23 @@
   <button class="btn" type="submit" style="width:100%">Send message</button><p class="sample" style="margin-top:10px">Prototype: messages are stored in this browser and appear in the admin inbox.</p></form></div></section>
 <footer id="ft"></footer>
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/live.js"></script>
+<script src="js/public.js"></script>
 <script>
+Wundart.run(() => {
 {
   const { D, $, framed, get, store, toast } = UI;
   $('#cab').innerHTML = D.artworks.filter((_, i) => i % 3 === 0).slice(0, 12).map(a => framed(a)).join('');
   $('#cform').onsubmit = e => {
+    if (wundartConfig.api) { e.preventDefault(); return Wundart.contact(); }
     e.preventDefault(); const f = e.target; if (!f.checkValidity()) return f.reportValidity();
     const inbox = get('inbox', []); inbox.unshift({ name: $('#c_name').value, email: $('#c_email').value, topic: $('#c_topic').value, text: $('#c_msg').value, at: new Date().toLocaleString('en-GB') }); store.set('inbox', inbox);
     f.reset(); toast('Message received. We reply within two business days.');
   };
 }
+});
 </script>
 </body>
 </html>

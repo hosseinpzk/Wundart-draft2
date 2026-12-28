@@ -50,8 +50,14 @@
 <button class="btn" type="submit" style="width:100%">Send for review</button><p class="sample" style="margin-top:8px">New works go to the admin queue before they appear in the catalogue.</p></form></div></div>
 <footer id="ft"></footer>
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/live.js"></script>
+<script src="js/public.js"></script>
+<script src="js/commerce.js"></script>
+<script src="js/workspace.js"></script>
 <script>
+Wundart.run(() => {
 {
   const { D, $, $$, esc, eur, date, work, artist, framed, card, avatar, get, store, toast } = UI;
   const user = get('user', null);
@@ -135,6 +141,7 @@
     addEventListener('hashchange', render); render();
   }
 }
+});
 </script>
 </body>
 </html>

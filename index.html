@@ -142,36 +142,42 @@
 
 <footer id="ft"></footer>
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/live.js"></script>
+<script src="js/public.js"></script>
 <script>
+Wundart.run(() => {
 {
   const { D, $, esc, eur, artist, work, svg, framed, card, avatar, I, railButtons, date } = UI;
   /* salon hang: positions are % of the wall (100 wide, 75 tall) */
   const hang = [['a106', 30, 6, 34], ['a101', 4, 9, 20], ['a119', 70, 3, 17], ['a113', 70, 25, 13], ['a116', 87, 24, 10], ['a107', 7, 46, 14], ['a121', 25, 38, 17], ['a114', 46, 37, 15], ['a127', 66, 44, 12], ['a126', 82, 45, 11]];
+  if (wundartConfig.api) hang.forEach((slot,i)=>slot[0]=D.artworks[i]?.id);
   $('#hang').insertAdjacentHTML('beforeend', hang.filter(([id]) => work(id)).map(([id, x, y, w]) => {
     const a = work(id);
     return `<a href="artwork.html#${id}" style="left:${x}%;top:${y / .75}%;width:${w}%" aria-label="${esc(a.title)} by ${esc(artist(a.artist).name)}"><div class="fr ${a.medium === 'Print' ? 'bare' : ''}">${svg(a)}</div></a>`;
-  }).join('') + (() => { const a = work('a101'); if (!a) return ''; return `<div class="lbl" style="left:4%;top:${36.5 / .75}%"><i>${esc(a.title)}</i><br>${esc(artist(a.artist).name)}<br>${eur(a.price)}</div>`; })());
+  }).join('') + (() => { const a = work(hang[1][0]); if (!a) return ''; return `<div class="lbl" style="left:4%;top:${36.5 / .75}%"><i>${esc(a.title)}</i><br>${esc(artist(a.artist).name)}<br>${eur(a.price)}</div>`; })());
 
   const fresh = [...D.artworks].sort((a, b) => (!!b.featured - !!a.featured) || b.added.localeCompare(a.added)).slice(0, 12);
   $('#rail').innerHTML = fresh.map(card).join('');
   $('#prev').innerHTML = I.left; $('#next').innerHTML = I.right;
   railButtons($('#rail'), $('#prev'), $('#next'));
 
-  const meds = ['Painting', 'Photography', 'Sculpture', 'Works on paper', 'Mixed media', 'Print'];
+  const meds = wundartConfig.api ? [...new Set(D.artworks.map(a=>a.medium))] : ['Painting', 'Photography', 'Sculpture', 'Works on paper', 'Mixed media', 'Print'];
   $('#media').innerHTML = meds.map(m => {
     const list = D.artworks.filter(a => a.medium === m);
-    return `<a href="artworks.html#${m.toLowerCase().replace(/ /g, '-')}">${framed(list[0])}<b>${m}</b><span>${list.length} works</span></a>`;
+    return `<a href="artworks.html#${esc(m.toLowerCase().replace(/ /g, '-'))}">${framed(list[0])}<b>${esc(m)}</b><span>${list.length} works</span></a>`;
   }).join('');
 
-  const fa = artist(UI.get('adm_set', null)?.feat || 'r4'), fw = D.artworks.filter(a => a.artist === fa.id), big = fw[1] || fw[0];
-  $('#feat').innerHTML = `<a href="artwork.html#${big.id}" aria-label="${esc(big.title)}">${framed(big)}</a>
+  const fa = wundartConfig.api ? artist(fresh[0]?.artist) : artist(UI.get('adm_set', null)?.feat || 'r4'), fw = D.artworks.filter(a => a.artist === fa?.id), big = fw[1] || fw[0];
+  if (big) $('#feat').innerHTML = `<a href="artwork.html#${big.id}" aria-label="${esc(big.title)}">${framed(big)}</a>
     <div><p class="muted" style="margin-bottom:8px">Artist in focus</p><div class="who">${avatar(fa)}<div><h2 id="hfeat" style="margin:0">${esc(fa.name)}</h2><span class="muted">${esc(fa.medium)}, ${esc(fa.city)}</span></div></div>
     <p>${esc(fa.bio)}</p><div class="thumbs">${fw.map(a => `<a href="artwork.html#${a.id}" aria-label="${esc(a.title)}">${framed(a)}</a>`).join('')}</div>
     <a class="btn" href="artist.html#${fa.id}">View ${esc(fa.name.split(' ')[0])}'s profile</a></div>`;
 
-  $('#posts').innerHTML = D.posts.map(p => `<a href="journal.html#${p.id}"><div class="art">${svg({ id: p.id, title: p.title, artist: '', w: 16, h: 10, style: p.style, pal: p.pal })}</div><h3>${esc(p.title)}</h3><p class="muted small">${date(p.date)}, ${p.read} min read</p><p>${esc(p.excerpt)}</p></a>`).join('');
+  $('#posts').innerHTML = D.posts.map(p => `<a href="journal.html#${p.id}"><div class="art">${svg({ img:p.img, id: p.id, title: p.title, artist: '', w: 16, h: 10, style: p.style, pal: p.pal })}</div><h3>${esc(p.title)}</h3><p class="muted small">${date(p.date)}, ${p.read} min read</p><p>${esc(p.excerpt)}</p></a>`).join('');
 }
+});
 </script>
 </body>
 </html>
